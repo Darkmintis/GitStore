@@ -44,22 +44,37 @@ class HomeRepositoryImpl(
     private val githubNetworkClient: HttpClient,
     private val appStateManager: AppStateManager,
     private val cachedDataSource: CachedTrendingDataSource,
+    private val newDataSource: CachedTrendingDataSource,
+    private val popularDataSource: CachedTrendingDataSource,
     private val categoryCache: HomeCategoryCache,
 ) : HomeRepository {
 
-        override fun getTrendingRepositories(
+    override fun getTrendingRepositories(
         page: Int,
         forceRefresh: Boolean,
         isOffline: Boolean,
+    ): Flow<PaginatedRepos> =
+        cdnFlow(cachedDataSource, page, forceRefresh, isOffline) { searchReposWithInstallersFlow(page) }
+
+    /**
+     * Serves a GitStore-data list (saved copy first, then jsDelivr). The live GitHub flow is
+     * only a last resort when the CDN has nothing, so normal use costs zero API calls.
+     */
+    private fun cdnFlow(
+        source: CachedTrendingDataSource,
+        page: Int,
+        forceRefresh: Boolean,
+        isOffline: Boolean,
+        live: () -> Flow<PaginatedRepos>,
     ): Flow<PaginatedRepos> = flow {
         if (page == 1) {
             // Paint the saved snapshot first; only hit jsDelivr when it is stale or forced.
-            val cached = cachedDataSource.loadCached()
+            val cached = source.loadCached()
             if (cached != null && cached.hasData) {
                 Logger.d { "Serving ${cached.repos.size} saved trending repos immediately" }
                 emit(cached.toPaginated(isFromCache = true))
                 if (isOffline) return@flow
-                if (!forceRefresh && cachedDataSource.isFresh(cached)) return@flow
+                if (!forceRefresh && source.isFresh(cached)) return@flow
             } else if (isOffline) {
                 Logger.d { "No saved trending list while offline" }
                 emit(
@@ -73,7 +88,7 @@ class HomeRepositoryImpl(
                 return@flow
             }
 
-            val fresh = cachedDataSource.refresh()
+            val fresh = source.refresh()
             if (fresh.hasData) {
                 emit(fresh.toPaginated(isFromCache = false))
                 return@flow
@@ -98,7 +113,7 @@ class HomeRepositoryImpl(
             Logger.d { "No cached data available, falling back to live API" }
         }
 
-        emitAll(searchReposWithInstallersFlow(page))
+        emitAll(live())
 
     }.flowOn(Dispatchers.IO)
 
@@ -256,14 +271,16 @@ class HomeRepositoryImpl(
             .toLocalDateTime(TimeZone.UTC)
             .date
 
-        return cachedCategoryFlow("new", page, forceRefresh, isOffline) {
-            searchReposWithInstallersFlow(
-                baseQuery = "stars:>5 archived:false created:>=$thirtyDaysAgo",
-                sort = "created",
-                order = "desc",
-                startPage = page,
-                cacheKey = "new",
-            )
+        return cdnFlow(newDataSource, page, forceRefresh, isOffline) {
+            cachedCategoryFlow("new", page, forceRefresh, isOffline) {
+                searchReposWithInstallersFlow(
+                    baseQuery = "stars:>5 archived:false created:>=$thirtyDaysAgo",
+                    sort = "created",
+                    order = "desc",
+                    startPage = page,
+                    cacheKey = "new",
+                )
+            }
         }
     }
 
@@ -277,14 +294,16 @@ class HomeRepositoryImpl(
             .toLocalDateTime(TimeZone.UTC)
             .date
 
-        return cachedCategoryFlow("popular", page, forceRefresh, isOffline) {
-            searchReposWithInstallersFlow(
-                baseQuery = "stars:>50 archived:false pushed:>=$threeDaysAgo",
-                sort = "updated",
-                order = "desc",
-                startPage = page,
-                cacheKey = "popular",
-            )
+        return cdnFlow(popularDataSource, page, forceRefresh, isOffline) {
+            cachedCategoryFlow("popular", page, forceRefresh, isOffline) {
+                searchReposWithInstallersFlow(
+                    baseQuery = "stars:>50 archived:false pushed:>=$threeDaysAgo",
+                    sort = "updated",
+                    order = "desc",
+                    startPage = page,
+                    cacheKey = "popular",
+                )
+            }
         }
     }
 
@@ -534,27 +553,21 @@ class HomeRepositoryImpl(
                 }
             }
 
+            releasesResult.onFailure { error ->
+                if (error is RateLimitException) {
+                    appStateManager.updateRateLimit(error.rateLimitInfo)
+                }
+            }
             val allReleases = releasesResult.getOrNull() ?: return null
 
-            val stableRelease = allReleases.firstOrNull {
-                it.draft != true && it.prerelease != true
-            }
+            fun hasApk(release: GithubReleaseNetworkModel) =
+                release.assets.any { it.name.lowercase().endsWith(".apk") }
 
-            if (stableRelease == null || stableRelease.assets.isEmpty()) {
-                return null
-            }
+            // Prefer stable; fall back to a prerelease with APKs (same rule as search).
+            val release = allReleases.firstOrNull { it.draft != true && it.prerelease != true && hasApk(it) }
+                ?: allReleases.firstOrNull { it.draft != true && hasApk(it) }
 
-            val relevantAssets = stableRelease.assets.filter { asset ->
-                val name = asset.name.lowercase()
-                // Android-only: check for APK files
-                name.endsWith(".apk")
-            }
-
-            if (relevantAssets.isNotEmpty()) {
-                repo.toSummary()
-            } else {
-                null
-            }
+            if (release != null) repo.toSummary() else null
         } catch (e: Exception) {
             null
         }
