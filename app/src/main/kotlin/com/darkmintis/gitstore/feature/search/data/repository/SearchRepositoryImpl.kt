@@ -346,17 +346,38 @@ private fun rankByName(items: List<GithubRepoNetworkModel>, query: String): List
     return items.sortedBy { nameRank(it.name.lowercase(), needle) }
 }
 
-/** Prefer exact / prefix name matches so queries like "termux" surface the real app. */
+/**
+ * Best-match order: exact name, name prefix, name, About (description), topics, then mixed-field
+ * matches. Stable on ties so callers can pre-sort by stars/forks.
+ */
 internal fun rankSearchResults(
     repos: List<GithubRepoSummary>,
     query: String,
 ): List<GithubRepoSummary> {
     val needle = query.trim().lowercase()
     if (needle.isEmpty()) return repos
+    val words = needle.split(Regex("\\s+")).filter { it.isNotEmpty() }
     return repos
-        .mapIndexed { index, repo -> Triple(repo, nameRank(repo.name.lowercase(), needle), index) }
+        .mapIndexed { index, repo -> Triple(repo, searchMatchRank(repo, needle, words), index) }
         .sortedWith(compareBy({ it.second }, { it.third }))
         .map { it.first }
+}
+
+private fun searchMatchRank(
+    repo: GithubRepoSummary,
+    needle: String,
+    words: List<String>,
+): Int {
+    val name = repo.name.lowercase()
+    return when {
+        name == needle -> 0
+        name.startsWith(needle) -> 1
+        name.contains(needle) -> 2
+        words.all { it in name } -> 2
+        words.all { it in repo.description.orEmpty().lowercase() } -> 3
+        words.all { word -> repo.topics.orEmpty().any { word in it.lowercase() } } -> 4
+        else -> 5
+    }
 }
 
 private fun nameRank(name: String, needle: String): Int = when {
