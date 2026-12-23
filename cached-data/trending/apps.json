@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T06:10:09.192660Z",
+  "lastUpdated": "2026-12-23T05:32:05.761407Z",
   "totalCount": 50,
   "repositories": [
     {
@@ -13,8 +13,8 @@
       "description": "A V2Ray client for Android, support Xray core and v2fly core",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/2dust/v2rayNG",
-      "stargazersCount": 68206,
-      "forksCount": 8959,
+      "stargazersCount": 68275,
+      "forksCount": 8958,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -31,7 +31,7 @@
         "xtls"
       ],
       "releasesUrl": "https://api.github.com/repos/2dust/v2rayNG/releases{/id}",
-      "updatedAt": "2026-12-22T06:09:38Z"
+      "updatedAt": "2026-12-23T05:24:03Z"
     },
     {
       "id": 44804216,
@@ -44,8 +44,8 @@
       "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/termux/termux-app",
-      "stargazersCount": 67614,
-      "forksCount": 8807,
+      "stargazersCount": 67676,
+      "forksCount": 8818,
       "language": "Java",
       "topics": [
         "android",
@@ -55,7 +55,7 @@
         "termux"
       ],
       "releasesUrl": "https://api.github.com/repos/termux/termux-app/releases{/id}",
-      "updatedAt": "2026-12-22T05:42:35Z"
+      "updatedAt": "2026-12-23T05:14:42Z"
     },
     {
       "id": 338719962,
@@ -68,8 +68,8 @@
       "description": "🎧 Open source music streaming app! Available for both desktop & mobile!",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/team-spotube/spotube",
-      "stargazersCount": 51475,
-      "forksCount": 2473,
+      "stargazersCount": 51487,
+      "forksCount": 2475,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -87,7 +87,7 @@
         "youtube"
       ],
       "releasesUrl": "https://api.github.com/repos/team-spotube/spotube/releases{/id}",
-      "updatedAt": "2026-12-22T05:08:43Z"
+      "updatedAt": "2026-12-23T05:11:24Z"
     },
     {
       "id": 798049841,
@@ -100,8 +100,8 @@
       "description": "基于自定义规则的番剧采集APP，支持流媒体在线观看，支持弹幕，支持实时超分辨率。",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/Predidit/Kazumi",
-      "stargazersCount": 46709,
-      "forksCount": 1634,
+      "stargazersCount": 46770,
+      "forksCount": 1630,
       "language": "Dart",
       "topics": [
         "android",
@@ -114,7 +114,7 @@
         "windows"
       ],
       "releasesUrl": "https://api.github.com/repos/Predidit/Kazumi/releases{/id}",
-      "updatedAt": "2026-12-22T06:09:59Z"
+      "updatedAt": "2026-12-23T04:58:24Z"
     },
     {
       "id": 283211901,
@@ -127,8 +127,8 @@
       "description": "Browse media content with your own rules on Android TV",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/yuliskov/SmartTube",
-      "stargazersCount": 37443,
-      "forksCount": 2442,
+      "stargazersCount": 37481,
+      "forksCount": 2444,
       "language": "Java",
       "topics": [
         "android",
@@ -140,7 +140,7 @@
         "rxjava-android"
       ],
       "releasesUrl": "https://api.github.com/repos/yuliskov/SmartTube/releases{/id}",
-      "updatedAt": "2026-12-22T05:47:22Z"
+      "updatedAt": "2026-12-23T05:22:22Z"
     },
     {
       "id": 311241324,
@@ -153,8 +153,8 @@
       "description": "ehviewer，用爱发电，快乐前行",
       "defaultBranch": "BiLi_PC_Gamer",
       "htmlUrl": "https://github.com/xiaojieonly/Ehviewer_CN_SXJ",
-      "stargazersCount": 30795,
-      "forksCount": 823,
+      "stargazersCount": 30836,
+      "forksCount": 824,
       "language": "C",
       "topics": [
         "android",
@@ -174,7 +174,7 @@
         "screenshot"
       ],
       "releasesUrl": "https://api.github.com/repos/xiaojieonly/Ehviewer_CN_SXJ/releases{/id}",
-      "updatedAt": "2026-12-22T05:30:11Z"
+      "updatedAt": "2026-12-23T04:51:32Z"
     },
     {
       "id": 337594329,
@@ -187,8 +187,8 @@
       "description": "短信转发器——监控Android手机短信、来电、APP通知，并根据指定规则转发到其他手机：钉钉群自定义机器人、钉钉企业内机器人、企业微信群机器人、飞书机器人、企业微信应用消息、邮箱、bark、webhook、Telegram机器人、Server酱、PushPlus、手机短信等。包括主动控制服务端与客户端，让你轻松远程发短信、查短信、查通话、查话簿、查电量等。（V3.0 新增）PS.这个APK主要是学习与自用，如有BUG请提ISSUE，同时欢迎大家提PR指正",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/pppscn/SmsForwarder",
-      "stargazersCount": 29738,
-      "forksCount": 3626,
+      "stargazersCount": 29756,
+      "forksCount": 3627,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -210,7 +210,7 @@
         "wechatapp"
       ],
       "releasesUrl": "https://api.github.com/repos/pppscn/SmsForwarder/releases{/id}",
-      "updatedAt": "2026-12-22T04:24:06Z"
+      "updatedAt": "2026-12-23T05:08:29Z"
     },
     {
       "id": 1075381375,
@@ -223,8 +223,8 @@
       "description": "Orchestrate multiple coding agents from desktop and mobile",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/getpaseo/paseo",
-      "stargazersCount": 28601,
-      "forksCount": 3583,
+      "stargazersCount": 28681,
+      "forksCount": 3598,
       "language": "TypeScript",
       "topics": [
         "ade",
@@ -244,7 +244,7 @@
         "windows"
       ],
       "releasesUrl": "https://api.github.com/repos/getpaseo/paseo/releases{/id}",
-      "updatedAt": "2026-12-22T06:00:07Z"
+      "updatedAt": "2026-12-23T05:16:33Z"
     },
     {
       "id": 743704912,
@@ -257,8 +257,8 @@
       "description": "Free and open source manga reader for Android",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/mihonapp/mihon",
-      "stargazersCount": 26418,
-      "forksCount": 2022,
+      "stargazersCount": 26459,
+      "forksCount": 2029,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -272,7 +272,7 @@
         "tachiyomi-alternative"
       ],
       "releasesUrl": "https://api.github.com/repos/mihonapp/mihon/releases{/id}",
-      "updatedAt": "2026-12-22T05:47:15Z"
+      "updatedAt": "2026-12-23T04:54:18Z"
     },
     {
       "id": 1101281251,
@@ -285,8 +285,8 @@
       "description": "🩵 A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/komi-store/komi-store",
-      "stargazersCount": 26153,
-      "forksCount": 945,
+      "stargazersCount": 26345,
+      "forksCount": 952,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -301,7 +301,7 @@
         "windows"
       ],
       "releasesUrl": "https://api.github.com/repos/komi-store/komi-store/releases{/id}",
-      "updatedAt": "2026-12-22T06:09:47Z"
+      "updatedAt": "2026-12-23T05:31:06Z"
     },
     {
       "id": 523534328,
@@ -314,8 +314,8 @@
       "description": "Get Android app updates straight from the source.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/ImranR98/Obtainium",
-      "stargazersCount": 22938,
-      "forksCount": 771,
+      "stargazersCount": 22969,
+      "forksCount": 775,
       "language": "Dart",
       "topics": [
         "android",
@@ -336,7 +336,7 @@
         "updater"
       ],
       "releasesUrl": "https://api.github.com/repos/ImranR98/Obtainium/releases{/id}",
-      "updatedAt": "2026-12-22T05:06:29Z"
+      "updatedAt": "2026-12-23T05:08:17Z"
     },
     {
       "id": 519845229,
@@ -349,7 +349,7 @@
       "description": "集找番、追番、看番的一站式弹幕追番平台，云收藏同步 (Bangumi)，离线缓存，BitTorrent，弹幕云过滤。100% Kotlin/Compose Multiplatform",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/open-ani/animeko",
-      "stargazersCount": 22735,
+      "stargazersCount": 22772,
       "forksCount": 706,
       "language": "Kotlin",
       "topics": [
@@ -374,7 +374,7 @@
         "windows"
       ],
       "releasesUrl": "https://api.github.com/repos/open-ani/animeko/releases{/id}",
-      "updatedAt": "2026-12-22T06:07:42Z"
+      "updatedAt": "2026-12-23T04:51:23Z"
     },
     {
       "id": 677376114,
@@ -387,8 +387,8 @@
       "description": "Material Design YouTube Music client for Android, iOS and desktop",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/MetrolistGroup/Metrolist",
-      "stargazersCount": 16500,
-      "forksCount": 1705,
+      "stargazersCount": 16539,
+      "forksCount": 1719,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -405,7 +405,7 @@
         "youtube-player"
       ],
       "releasesUrl": "https://api.github.com/repos/MetrolistGroup/Metrolist/releases{/id}",
-      "updatedAt": "2026-12-22T06:08:03Z"
+      "updatedAt": "2026-12-23T05:14:49Z"
     },
     {
       "id": 324829379,
@@ -418,7 +418,7 @@
       "description": "🍃 Organic Maps is a free Android & iOS offline maps app for more than 12M travelers, tourists, hikers, and cyclists. It uses crowd-sourced OpenStreetMap data and is developed with love by the community. No ads, no tracking, no data collection, no crapware. Please donate to support the development!",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/organicmaps/organicmaps",
-      "stargazersCount": 16407,
+      "stargazersCount": 16417,
       "forksCount": 1813,
       "language": "C++",
       "topics": [
@@ -444,7 +444,7 @@
         "travelers"
       ],
       "releasesUrl": "https://api.github.com/repos/organicmaps/organicmaps/releases{/id}",
-      "updatedAt": "2026-12-22T05:12:15Z"
+      "updatedAt": "2026-12-23T03:25:50Z"
     },
     {
       "id": 19082715,
@@ -457,8 +457,8 @@
       "description": "Free implementation of Play Services",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/microg/GmsCore",
-      "stargazersCount": 15859,
-      "forksCount": 3481,
+      "stargazersCount": 15893,
+      "forksCount": 3487,
       "language": "Java",
       "topics": [
         "android",
@@ -477,7 +477,7 @@
         "push-notifications"
       ],
       "releasesUrl": "https://api.github.com/repos/microg/GmsCore/releases{/id}",
-      "updatedAt": "2026-12-22T06:06:40Z"
+      "updatedAt": "2026-12-23T05:05:36Z"
     },
     {
       "id": 142308181,
@@ -521,8 +521,8 @@
       "description": "A cross-platform music app using YouTube Music for backend",
       "defaultBranch": "dev",
       "htmlUrl": "https://github.com/maxrave-dev/SimpMusic",
-      "stargazersCount": 15036,
-      "forksCount": 911,
+      "stargazersCount": 15083,
+      "forksCount": 914,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -545,7 +545,7 @@
         "youtube-music"
       ],
       "releasesUrl": "https://api.github.com/repos/maxrave-dev/SimpMusic/releases{/id}",
-      "updatedAt": "2026-12-22T03:30:23Z"
+      "updatedAt": "2026-12-23T05:28:24Z"
     },
     {
       "id": 436609718,
@@ -558,8 +558,8 @@
       "description": "An alternative frontend for YouTube, for Android.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/libre-tube/LibreTube",
-      "stargazersCount": 13222,
-      "forksCount": 751,
+      "stargazersCount": 13225,
+      "forksCount": 752,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -571,7 +571,7 @@
         "youtube"
       ],
       "releasesUrl": "https://api.github.com/repos/libre-tube/LibreTube/releases{/id}",
-      "updatedAt": "2026-12-22T06:02:10Z"
+      "updatedAt": "2026-12-23T02:49:58Z"
     },
     {
       "id": 434497397,
@@ -584,7 +584,7 @@
       "description": "一个基于 Android 调试 API + 百度地图实现的虚拟定位工具，并且同时实现了一个可以自由移动的摇杆",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/ZCShou/GoGoGo",
-      "stargazersCount": 12183,
+      "stargazersCount": 12194,
       "forksCount": 1395,
       "language": "Java",
       "topics": [
@@ -600,7 +600,7 @@
         "virtual-location"
       ],
       "releasesUrl": "https://api.github.com/repos/ZCShou/GoGoGo/releases{/id}",
-      "updatedAt": "2026-12-22T02:16:52Z"
+      "updatedAt": "2026-12-23T04:27:00Z"
     },
     {
       "id": 1438540053,
@@ -613,8 +613,8 @@
       "description": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/wangzan101/Mika",
-      "stargazersCount": 11971,
-      "forksCount": 2665,
+      "stargazersCount": 12036,
+      "forksCount": 2678,
       "language": "Kotlin",
       "topics": [
         "accessibility",
@@ -627,7 +627,7 @@
         "mobile-agent"
       ],
       "releasesUrl": "https://api.github.com/repos/wangzan101/Mika/releases{/id}",
-      "updatedAt": "2026-12-22T06:04:48Z"
+      "updatedAt": "2026-12-23T05:19:59Z"
     },
     {
       "id": 1104751416,
@@ -640,8 +640,8 @@
       "description": "Morphe app patcher for Android",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/MorpheApp/morphe-manager",
-      "stargazersCount": 11866,
-      "forksCount": 342,
+      "stargazersCount": 11902,
+      "forksCount": 343,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -653,7 +653,7 @@
         "youtube"
       ],
       "releasesUrl": "https://api.github.com/repos/MorpheApp/morphe-manager/releases{/id}",
-      "updatedAt": "2026-12-22T05:29:31Z"
+      "updatedAt": "2026-12-23T03:54:24Z"
     },
     {
       "id": 111605778,
@@ -666,8 +666,8 @@
       "description": "Open-source Android/Desktop remake of Civ V",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/yairm210/Unciv",
-      "stargazersCount": 11760,
-      "forksCount": 2072,
+      "stargazersCount": 11766,
+      "forksCount": 2073,
       "language": "Kotlin",
       "topics": [
         "4x",
@@ -682,7 +682,7 @@
         "strategy-game"
       ],
       "releasesUrl": "https://api.github.com/repos/yairm210/Unciv/releases{/id}",
-      "updatedAt": "2026-12-21T22:01:24Z"
+      "updatedAt": "2026-12-23T02:33:14Z"
     },
     {
       "id": 497133950,
@@ -695,8 +695,8 @@
       "description": "Full-featured audio/video downloader for Android using yt-dlp",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/deniscerri/ytdlnis",
-      "stargazersCount": 11718,
-      "forksCount": 583,
+      "stargazersCount": 11725,
+      "forksCount": 584,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -713,7 +713,7 @@
         "yt-dlp-gui"
       ],
       "releasesUrl": "https://api.github.com/repos/deniscerri/ytdlnis/releases{/id}",
-      "updatedAt": "2026-12-22T04:27:41Z"
+      "updatedAt": "2026-12-23T05:30:32Z"
     },
     {
       "id": 521189491,
@@ -726,8 +726,8 @@
       "description": "Android app for streaming and downloading media.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/recloudstream/cloudstream",
-      "stargazersCount": 11702,
-      "forksCount": 1309,
+      "stargazersCount": 11714,
+      "forksCount": 1314,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -738,7 +738,7 @@
         "video-streaming"
       ],
       "releasesUrl": "https://api.github.com/repos/recloudstream/cloudstream/releases{/id}",
-      "updatedAt": "2026-12-22T01:48:36Z"
+      "updatedAt": "2026-12-23T04:30:47Z"
     },
     {
       "id": 30120110,
@@ -751,7 +751,7 @@
       "description": "The flexible, easy to use, all in one drawer library for your Android project. Now brand new with material 2 design.",
       "defaultBranch": "develop",
       "htmlUrl": "https://github.com/mikepenz/MaterialDrawer",
-      "stargazersCount": 11648,
+      "stargazersCount": 11649,
       "forksCount": 2005,
       "language": "Kotlin",
       "topics": [
@@ -773,7 +773,7 @@
         "navigation-drawer"
       ],
       "releasesUrl": "https://api.github.com/repos/mikepenz/MaterialDrawer/releases{/id}",
-      "updatedAt": "2026-12-21T18:22:11Z"
+      "updatedAt": "2026-12-22T15:27:01Z"
     },
     {
       "id": 251396732,
@@ -786,7 +786,7 @@
       "description": "Open source real-time translation app for Android that runs locally",
       "defaultBranch": "v3.00",
       "htmlUrl": "https://github.com/niedev/RTranslator",
-      "stargazersCount": 10835,
+      "stargazersCount": 10839,
       "forksCount": 987,
       "language": "Java",
       "topics": [
@@ -806,7 +806,7 @@
         "whisper"
       ],
       "releasesUrl": "https://api.github.com/repos/niedev/RTranslator/releases{/id}",
-      "updatedAt": "2026-12-22T05:48:03Z"
+      "updatedAt": "2026-12-23T04:49:48Z"
     },
     {
       "id": 1404840859,
@@ -819,8 +819,8 @@
       "description": "Your Android phone and your PC, working as one. Windows, Mac and Linux. Local-first, end-to-end encrypted, no account.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/thtbee/nectarlink",
-      "stargazersCount": 10529,
-      "forksCount": 826,
+      "stargazersCount": 10612,
+      "forksCount": 831,
       "language": "Rust",
       "topics": [
         "android",
@@ -836,7 +836,7 @@
         "windows"
       ],
       "releasesUrl": "https://api.github.com/repos/thtbee/nectarlink/releases{/id}",
-      "updatedAt": "2026-12-22T05:42:36Z"
+      "updatedAt": "2026-12-23T05:28:01Z"
     },
     {
       "id": 948839453,
@@ -849,8 +849,8 @@
       "description": "The most powerful AI agent and AI chat software on Android/Operit是一款Android上能力最为强大、发展最久的AI Agent",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/AAswordman/Operit",
-      "stargazersCount": 10346,
-      "forksCount": 927,
+      "stargazersCount": 10363,
+      "forksCount": 932,
       "language": "Kotlin",
       "topics": [
         "agent",
@@ -864,7 +864,7 @@
         "terminal"
       ],
       "releasesUrl": "https://api.github.com/repos/AAswordman/Operit/releases{/id}",
-      "updatedAt": "2026-12-22T06:00:41Z"
+      "updatedAt": "2026-12-23T05:27:51Z"
     },
     {
       "id": 57452143,
@@ -877,7 +877,7 @@
       "description": "Bitwarden mobile apps (Password Manager and Authenticator) for Android.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/bitwarden/android",
-      "stargazersCount": 9825,
+      "stargazersCount": 9830,
       "forksCount": 1155,
       "language": "Kotlin",
       "topics": [
@@ -888,7 +888,7 @@
         "kotlin"
       ],
       "releasesUrl": "https://api.github.com/repos/bitwarden/android/releases{/id}",
-      "updatedAt": "2026-12-22T02:05:47Z"
+      "updatedAt": "2026-12-23T03:45:10Z"
     },
     {
       "id": 946702247,
@@ -901,8 +901,8 @@
       "description": "RikkaHub is an Android APP that supports for multiple LLM providers.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/rikkahub/rikkahub",
-      "stargazersCount": 9698,
-      "forksCount": 1000,
+      "stargazersCount": 9719,
+      "forksCount": 1001,
       "language": "Kotlin",
       "topics": [
         "agent",
@@ -917,7 +917,7 @@
         "openrouter"
       ],
       "releasesUrl": "https://api.github.com/repos/rikkahub/rikkahub/releases{/id}",
-      "updatedAt": "2026-12-22T04:33:19Z"
+      "updatedAt": "2026-12-23T05:06:08Z"
     },
     {
       "id": 254202848,
@@ -930,8 +930,8 @@
       "description": "An open-source keyboard for Android which respects your privacy. Currently in beta.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/florisboard/florisboard",
-      "stargazersCount": 8864,
-      "forksCount": 799,
+      "stargazersCount": 8867,
+      "forksCount": 800,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -941,7 +941,7 @@
         "kotlin-android"
       ],
       "releasesUrl": "https://api.github.com/repos/florisboard/florisboard/releases{/id}",
-      "updatedAt": "2026-12-22T01:41:39Z"
+      "updatedAt": "2026-12-23T01:26:44Z"
     },
     {
       "id": 1125992130,
@@ -954,8 +954,8 @@
       "description": "Mobile music utility built with Flutter and Rust. High-quality audio management for your personal library. open source, no ads, no subscription.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/mornyeapp/Mornye",
-      "stargazersCount": 8798,
-      "forksCount": 515,
+      "stargazersCount": 8828,
+      "forksCount": 518,
       "language": "Dart",
       "topics": [
         "android",
@@ -968,7 +968,7 @@
         "rust-lang"
       ],
       "releasesUrl": "https://api.github.com/repos/mornyeapp/Mornye/releases{/id}",
-      "updatedAt": "2026-12-22T04:16:48Z"
+      "updatedAt": "2026-12-23T05:06:25Z"
     },
     {
       "id": 568329126,
@@ -981,7 +981,7 @@
       "description": "SD Maid 2/SE is Android's most thorough cleaning tool.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/d4rken-org/sdmaid-se",
-      "stargazersCount": 8766,
+      "stargazersCount": 8779,
       "forksCount": 871,
       "language": "Kotlin",
       "topics": [
@@ -993,7 +993,7 @@
         "system-cleaner"
       ],
       "releasesUrl": "https://api.github.com/repos/d4rken-org/sdmaid-se/releases{/id}",
-      "updatedAt": "2026-12-22T04:01:58Z"
+      "updatedAt": "2026-12-23T04:57:12Z"
     },
     {
       "id": 684744357,
@@ -1006,8 +1006,8 @@
       "description": "Uninstall any Android app without root (with power of Shizuku). Debloat your device as you wish, with Android app or even from your browser!",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/samolego/Canta",
-      "stargazersCount": 8735,
-      "forksCount": 220,
+      "stargazersCount": 8752,
+      "forksCount": 222,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1017,7 +1017,7 @@
         "shizuku"
       ],
       "releasesUrl": "https://api.github.com/repos/samolego/Canta/releases{/id}",
-      "updatedAt": "2026-12-22T05:45:25Z"
+      "updatedAt": "2026-12-23T05:25:17Z"
     },
     {
       "id": 389813360,
@@ -1030,7 +1030,7 @@
       "description": "bika 哔咔 全平台客户端。A comic browser，support Android / iOS / MacOS / Windows / Linux.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/ComicSparks/pikapika",
-      "stargazersCount": 8560,
+      "stargazersCount": 8557,
       "forksCount": 494,
       "language": "Dart",
       "topics": [
@@ -1052,7 +1052,7 @@
         "rust-lang"
       ],
       "releasesUrl": "https://api.github.com/repos/ComicSparks/pikapika/releases{/id}",
-      "updatedAt": "2026-12-22T01:11:47Z"
+      "updatedAt": "2026-12-23T00:35:43Z"
     },
     {
       "id": 681215919,
@@ -1065,8 +1065,8 @@
       "description": "The patching of Android kernel and Android system",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/bmax121/APatch",
-      "stargazersCount": 8387,
-      "forksCount": 843,
+      "stargazersCount": 8393,
+      "forksCount": 842,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1078,7 +1078,7 @@
         "root"
       ],
       "releasesUrl": "https://api.github.com/repos/bmax121/APatch/releases{/id}",
-      "updatedAt": "2026-12-21T20:19:18Z"
+      "updatedAt": "2026-12-23T03:01:08Z"
     },
     {
       "id": 884278258,
@@ -1091,7 +1091,7 @@
       "description": "More Expressive InstallerX !",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/wxxsfxyzm/InstallerX-Revived",
-      "stargazersCount": 8148,
+      "stargazersCount": 8171,
       "forksCount": 310,
       "language": "Kotlin",
       "topics": [
@@ -1106,7 +1106,7 @@
         "shizuku"
       ],
       "releasesUrl": "https://api.github.com/repos/wxxsfxyzm/InstallerX-Revived/releases{/id}",
-      "updatedAt": "2026-12-22T01:45:13Z"
+      "updatedAt": "2026-12-23T05:23:56Z"
     },
     {
       "id": 107244490,
@@ -1119,7 +1119,7 @@
       "description": "Lightweight vault and password manager for Android, KeePassDX allows editing encrypted data in a single file in KeePass format and fill in the forms in a secure way.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/Kunzisoft/KeePassDX",
-      "stargazersCount": 7965,
+      "stargazersCount": 7967,
       "forksCount": 470,
       "language": "Kotlin",
       "topics": [
@@ -1140,7 +1140,7 @@
         "vault"
       ],
       "releasesUrl": "https://api.github.com/repos/Kunzisoft/KeePassDX/releases{/id}",
-      "updatedAt": "2026-12-22T05:48:39Z"
+      "updatedAt": "2026-12-23T03:25:34Z"
     },
     {
       "id": 114742422,
@@ -1153,8 +1153,8 @@
       "description": "The Mullvad VPN client app for desktop and mobile",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/mullvad/mullvadvpn-app",
-      "stargazersCount": 7934,
-      "forksCount": 601,
+      "stargazersCount": 7942,
+      "forksCount": 600,
       "language": "Rust",
       "topics": [
         "android",
@@ -1167,7 +1167,7 @@
         "wireguard"
       ],
       "releasesUrl": "https://api.github.com/repos/mullvad/mullvadvpn-app/releases{/id}",
-      "updatedAt": "2026-12-22T05:08:20Z"
+      "updatedAt": "2026-12-23T03:01:24Z"
     },
     {
       "id": 395236152,
@@ -1180,8 +1180,8 @@
       "description": "Disable / Hide / Suspend / Uninstall Android apps without root.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/aistra0528/Hail",
-      "stargazersCount": 7858,
-      "forksCount": 316,
+      "stargazersCount": 7870,
+      "forksCount": 321,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1193,7 +1193,7 @@
         "shizuku"
       ],
       "releasesUrl": "https://api.github.com/repos/aistra0528/Hail/releases{/id}",
-      "updatedAt": "2026-12-22T05:39:01Z"
+      "updatedAt": "2026-12-23T02:30:28Z"
     },
     {
       "id": 430540203,
@@ -1206,8 +1206,8 @@
       "description": "DataBackup for Android 7.0+",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/XayahSuSuSu/Android-DataBackup",
-      "stargazersCount": 7726,
-      "forksCount": 366,
+      "stargazersCount": 7728,
+      "forksCount": 367,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1217,7 +1217,7 @@
         "zstd"
       ],
       "releasesUrl": "https://api.github.com/repos/XayahSuSuSu/Android-DataBackup/releases{/id}",
-      "updatedAt": "2026-12-22T02:02:58Z"
+      "updatedAt": "2026-12-23T04:49:51Z"
     },
     {
       "id": 1104341840,
@@ -1230,8 +1230,8 @@
       "description": "The most full featured web-to-app toolkit on Android, a complete APK workshop that runs entirely on your phone",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/shiaho777/web-to-app",
-      "stargazersCount": 7648,
-      "forksCount": 1193,
+      "stargazersCount": 7654,
+      "forksCount": 1192,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1239,7 +1239,7 @@
         "web"
       ],
       "releasesUrl": "https://api.github.com/repos/shiaho777/web-to-app/releases{/id}",
-      "updatedAt": "2026-12-22T05:07:27Z"
+      "updatedAt": "2026-12-23T04:50:11Z"
     },
     {
       "id": 248400799,
@@ -1253,7 +1253,7 @@
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/LibChecker/LibChecker",
       "stargazersCount": 7442,
-      "forksCount": 445,
+      "forksCount": 446,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1262,7 +1262,7 @@
         "kotlin"
       ],
       "releasesUrl": "https://api.github.com/repos/LibChecker/LibChecker/releases{/id}",
-      "updatedAt": "2026-12-22T05:52:59Z"
+      "updatedAt": "2026-12-23T05:23:21Z"
     },
     {
       "id": 1264883757,
@@ -1275,8 +1275,8 @@
       "description": "Turn any screen into a second monitor: use an iPhone, iPad, Android device or spare laptop as a true extended display for your Mac or Linux computer.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/peetzweg/opendisplay",
-      "stargazersCount": 7111,
-      "forksCount": 532,
+      "stargazersCount": 7129,
+      "forksCount": 535,
       "language": "Rust",
       "topics": [
         "android",
@@ -1295,7 +1295,7 @@
         "virtual-display"
       ],
       "releasesUrl": "https://api.github.com/repos/peetzweg/opendisplay/releases{/id}",
-      "updatedAt": "2026-12-22T05:48:52Z"
+      "updatedAt": "2026-12-23T03:53:00Z"
     },
     {
       "id": 22486533,
@@ -1308,8 +1308,8 @@
       "description": "Shattered Pixel Dungeon is an open-source traditional roguelike dungeon crawler with randomized levels and enemies, and hundreds of items to collect and use. It's based on the source code of Pixel Dungeon, by Watabou.",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/00-Evan/shattered-pixel-dungeon",
-      "stargazersCount": 6996,
-      "forksCount": 1832,
+      "stargazersCount": 7003,
+      "forksCount": 1834,
       "language": "Java",
       "topics": [
         "android",
@@ -1320,31 +1320,37 @@
         "libgdx"
       ],
       "releasesUrl": "https://api.github.com/repos/00-Evan/shattered-pixel-dungeon/releases{/id}",
-      "updatedAt": "2026-12-21T17:11:31Z"
+      "updatedAt": "2026-12-23T02:35:08Z"
     },
     {
-      "id": 104254445,
-      "name": "keepass2android",
-      "fullName": "PhilippC/keepass2android",
+      "id": 21833183,
+      "name": "AmazeFileManager",
+      "fullName": "TeamAmaze/AmazeFileManager",
       "owner": {
-        "login": "PhilippC",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/5421734?v=4"
+        "login": "TeamAmaze",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/30984365?v=4"
       },
-      "description": "Password manager app for Android",
-      "defaultBranch": "main",
-      "htmlUrl": "https://github.com/PhilippC/keepass2android",
-      "stargazersCount": 6518,
-      "forksCount": 506,
-      "language": "C#",
+      "description": "Material design file manager for Android",
+      "defaultBranch": "release/4.0",
+      "htmlUrl": "https://github.com/TeamAmaze/AmazeFileManager",
+      "stargazersCount": 6527,
+      "forksCount": 1727,
+      "language": "Kotlin",
       "topics": [
         "android",
-        "keepass",
-        "keepass2",
-        "keepass2android",
-        "password-manager"
+        "fdroid",
+        "filemanager",
+        "frontend",
+        "java",
+        "kotlin",
+        "material-design",
+        "mobile",
+        "mvvm",
+        "playstore",
+        "rxjava"
       ],
-      "releasesUrl": "https://api.github.com/repos/PhilippC/keepass2android/releases{/id}",
-      "updatedAt": "2026-12-22T04:31:10Z"
+      "releasesUrl": "https://api.github.com/repos/TeamAmaze/AmazeFileManager/releases{/id}",
+      "updatedAt": "2026-12-23T04:49:42Z"
     },
     {
       "id": 60561834,
@@ -1357,7 +1363,7 @@
       "description": "📱 Nextcloud Android app",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/nextcloud/android",
-      "stargazersCount": 5808,
+      "stargazersCount": 5809,
       "forksCount": 2110,
       "language": "Kotlin",
       "topics": [
@@ -1372,7 +1378,7 @@
         "opensource"
       ],
       "releasesUrl": "https://api.github.com/repos/nextcloud/android/releases{/id}",
-      "updatedAt": "2026-12-22T05:08:46Z"
+      "updatedAt": "2026-12-22T06:25:01Z"
     },
     {
       "id": 142456757,
@@ -1385,8 +1391,8 @@
       "description": "A Reddit client for Android",
       "defaultBranch": "master",
       "htmlUrl": "https://github.com/Docile-Alligator/Infinity-For-Reddit",
-      "stargazersCount": 5552,
-      "forksCount": 548,
+      "stargazersCount": 5553,
+      "forksCount": 550,
       "language": "Java",
       "topics": [
         "android",
@@ -1395,7 +1401,7 @@
         "reddit-client"
       ],
       "releasesUrl": "https://api.github.com/repos/Docile-Alligator/Infinity-For-Reddit/releases{/id}",
-      "updatedAt": "2026-12-21T14:25:41Z"
+      "updatedAt": "2026-12-22T18:38:24Z"
     },
     {
       "id": 407972408,
@@ -1408,8 +1414,8 @@
       "description": "A search-focused Android launcher",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/MM2-0/Kvaesitso",
-      "stargazersCount": 5541,
-      "forksCount": 340,
+      "stargazersCount": 5542,
+      "forksCount": 342,
       "language": "Kotlin",
       "topics": [
         "android",
@@ -1418,7 +1424,7 @@
         "launcher"
       ],
       "releasesUrl": "https://api.github.com/repos/MM2-0/Kvaesitso/releases{/id}",
-      "updatedAt": "2026-12-21T18:23:51Z"
+      "updatedAt": "2026-12-23T04:49:51Z"
     },
     {
       "id": 1355349898,
@@ -1431,8 +1437,8 @@
       "description": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
       "defaultBranch": "main",
       "htmlUrl": "https://github.com/flectar/mail",
-      "stargazersCount": 5274,
-      "forksCount": 331,
+      "stargazersCount": 5316,
+      "forksCount": 338,
       "language": "Rust",
       "topics": [
         "android",
@@ -1457,7 +1463,7 @@
         "windows"
       ],
       "releasesUrl": "https://api.github.com/repos/flectar/mail/releases{/id}",
-      "updatedAt": "2026-12-22T06:06:50Z"
+      "updatedAt": "2026-12-23T03:34:28Z"
     }
   ]
 }
