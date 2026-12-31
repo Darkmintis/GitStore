@@ -110,6 +110,9 @@
     <string name="search_failed">検索に失敗しました</string>
     <string name="no_repositories_found">リポジトリが見つかりません</string>
     <string name="search_try_different_filters">別のキーワード、言語、または並べ替えを試してください。</string>
+    <string name="search_catalog_miss_title">アプリ一覧にありません</string>
+    <string name="search_catalog_miss_message">代わりに GitHub 全体から検索します。</string>
+    <string name="search_on_github">GitHub を検索</string>
 
     <!-- Settings -->
     <string name="settings_title">設定</string>

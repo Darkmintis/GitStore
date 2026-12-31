@@ -110,6 +110,9 @@ Erlebnis frei
     <string name="search_failed">Suche fehlgeschlagen</string>
     <string name="no_repositories_found">Keine Repositories gefunden</string>
     <string name="search_try_different_filters">Versuchen Sie es mit einem anderen Schlüsselwort, einer anderen Sprache oder einer anderen Sortieroption.</string>
+    <string name="search_catalog_miss_title">Nicht in der App-Liste</string>
+    <string name="search_catalog_miss_message">Stattdessen auf ganz GitHub danach suchen.</string>
+    <string name="search_on_github">Auf GitHub suchen</string>
 
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>

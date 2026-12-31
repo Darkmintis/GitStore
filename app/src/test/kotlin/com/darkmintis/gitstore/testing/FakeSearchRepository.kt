@@ -14,6 +14,7 @@ class FakeSearchRepository : SearchRepository {
     var lastLanguage: ProgrammingLanguage? = null
     var lastPage: Int? = null
     var lastSortBy: SortBy? = null
+    var lastAskGitHub: Boolean? = null
     var searchCount: Int = 0
     var results: PaginatedRepos = PaginatedRepos(
         repos = emptyList(),
@@ -28,11 +29,13 @@ class FakeSearchRepository : SearchRepository {
         language: ProgrammingLanguage,
         page: Int,
         sortBy: SortBy,
+        askGitHub: Boolean,
     ): Flow<PaginatedRepos> = flow {
         lastQuery = query
         lastLanguage = language
         lastPage = page
         lastSortBy = sortBy
+        lastAskGitHub = askGitHub
         searchCount += 1
         error?.let { throw it }
         emit(results)

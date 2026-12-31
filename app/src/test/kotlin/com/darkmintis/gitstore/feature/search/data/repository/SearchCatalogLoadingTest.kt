@@ -95,9 +95,13 @@ class SearchCatalogLoadingTest {
             clock = { now },
         )
 
-    private suspend fun SearchRepositoryImpl.search(query: String, page: Int = 1) =
+    private suspend fun SearchRepositoryImpl.search(
+        query: String,
+        page: Int = 1,
+        askGitHub: Boolean = true,
+    ) =
         runCatching {
-            searchRepositories(query, ProgrammingLanguage.All, page, SortBy.BestMatch).toList()
+            searchRepositories(query, ProgrammingLanguage.All, page, SortBy.BestMatch, askGitHub = askGitHub).toList()
         }.getOrDefault(emptyList()).flatMap { it.repos }.map { it.fullName }
 
     @Test
@@ -143,6 +147,22 @@ class SearchCatalogLoadingTest {
         assertEquals(listOf("termux/termux-app"), repository.search("termux"))
         assertEquals(listOf("termux/termux-app"), repository.search("termux"))
         assertEquals(1, source.downloads.get())
+    }
+
+    @Test
+    fun `GitHub is only asked when allowed to and the catalog has nothing`() = runBlocking {
+        val apiCalls = AtomicInteger()
+        val repository = repository(FakeSource(saved = downloaded) { downloaded }) {
+            apiCalls.incrementAndGet()
+            """{"total_count":0,"items":[]}"""
+        }
+
+        assertEquals(emptyList(), repository.search("teerm", askGitHub = false))
+        assertEquals(listOf("termux/termux-app"), repository.search("termux"))
+        assertEquals(0, apiCalls.get())
+
+        repository.search("teerm")
+        assertEquals(1, apiCalls.get())
     }
 
     @Test

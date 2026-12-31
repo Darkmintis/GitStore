@@ -111,26 +111,29 @@ class SearchRepositoryImpl(
         language: ProgrammingLanguage,
         page: Int,
         sortBy: SortBy,
+        askGitHub: Boolean,
     ): Flow<PaginatedRepos> = channelFlow {
         val searchQuery = buildSearchQuery(query, language)
         val (sort, order) = sortBy.toGithubParams()
 
         // Local catalog first: instant, and costs no GitHub API calls.
-        if (page == 1 && query.isNotBlank()) {
-            val local = searchCatalog(loadCatalog(), query, language, sortBy)
-            if (local.isNotEmpty()) {
-                // A catalog hit is enough: the live search would spend the whole rate limit
-                // on release checks just to add lower-ranked repos.
-                send(
-                    PaginatedRepos(
-                        repos = local,
-                        hasMore = false,
-                        nextPageIndex = 2,
-                        totalCount = local.size,
-                    )
+        val local = if (page == 1 && query.isNotBlank()) {
+            searchCatalog(loadCatalog(), query, language, sortBy)
+        } else {
+            emptyList()
+        }
+        // A catalog hit is enough: the live search would spend the whole rate limit
+        // on release checks just to add lower-ranked repos.
+        if (local.isNotEmpty() || !askGitHub) {
+            send(
+                PaginatedRepos(
+                    repos = local,
+                    hasMore = false,
+                    nextPageIndex = 2,
+                    totalCount = local.size,
                 )
-                return@channelFlow
-            }
+            )
+            return@channelFlow
         }
 
         try {

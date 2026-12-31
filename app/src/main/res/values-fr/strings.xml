@@ -106,6 +106,9 @@
     <string name="search_failed">La recherche a échoué</string>
     <string name="no_repositories_found">Aucun dépôt trouvé</string>
     <string name="search_try_different_filters">Essayez un autre mot-clé, langage ou option de tri.</string>
+    <string name="search_catalog_miss_title">Absent de la liste des apps</string>
+    <string name="search_catalog_miss_message">Cherchez-le plutôt sur tout GitHub.</string>
+    <string name="search_on_github">Rechercher sur GitHub</string>
 
     <!-- Settings -->
     <string name="settings_title">Paramètres</string>

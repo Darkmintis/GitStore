@@ -14,6 +14,8 @@ data class SearchState(
     val errorMessage: String? = null,
     val hasMorePages: Boolean = true,
     val totalCount: Int? = null,
+    /** The catalog had nothing and GitHub has not been asked yet. */
+    val offerGitHubSearch: Boolean = false,
     val isLanguageSheetVisible: Boolean = false,
     val isSortSheetVisible: Boolean = false
 )

@@ -318,6 +318,19 @@ fun SearchScreen(
                     !state.isLoading &&
                         state.errorMessage == null &&
                         state.repositories.isEmpty() &&
+                        state.offerGitHubSearch -> {
+                        EmptyState(
+                            title = stringResource(R.string.search_catalog_miss_title),
+                            message = stringResource(R.string.search_catalog_miss_message),
+                            icon = Icons.Default.Search,
+                            actionText = stringResource(R.string.search_on_github),
+                            onActionClick = { onAction(SearchAction.OnSearchImeClick) }
+                        )
+                    }
+
+                    !state.isLoading &&
+                        state.errorMessage == null &&
+                        state.repositories.isEmpty() &&
                         state.query.isNotBlank() -> {
                         EmptyState(
                             title = stringResource(R.string.no_repositories_found),

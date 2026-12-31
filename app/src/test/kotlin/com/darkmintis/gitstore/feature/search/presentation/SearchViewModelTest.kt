@@ -11,7 +11,12 @@ import com.darkmintis.gitstore.testing.FakeStarredRepository
 import com.darkmintis.gitstore.testing.FakeStringProvider
 import com.darkmintis.gitstore.testing.MainDispatcherTest
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -88,6 +93,46 @@ class SearchViewModelTest : MainDispatcherTest() {
             assertTrue(found)
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `typing searches the catalog only and then offers GitHub`() = runViewModelTest {
+        val searchRepository = FakeSearchRepository()
+        val viewModel = createViewModel(searchRepository)
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.onAction(SearchAction.OnSearchChange("teerm"))
+        advanceUntilIdle()
+
+        assertEquals(false, searchRepository.lastAskGitHub)
+        assertTrue(viewModel.state.value.offerGitHubSearch)
+        assertNull(viewModel.state.value.totalCount)
+
+        viewModel.onAction(SearchAction.OnSearchImeClick)
+        advanceUntilIdle()
+
+        assertEquals(true, searchRepository.lastAskGitHub)
+        assertFalse(viewModel.state.value.offerGitHubSearch)
+        assertEquals(0, viewModel.state.value.totalCount)
+
+        viewModel.onAction(SearchAction.OnSearchChange("teer"))
+        advanceUntilIdle()
+
+        assertEquals(false, searchRepository.lastAskGitHub)
+    }
+
+    @Test
+    fun `clearing the query removes the result count and the GitHub offer`() = runViewModelTest {
+        val viewModel = createViewModel()
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.onAction(SearchAction.OnSearchChange("teerm"))
+        advanceUntilIdle()
+        viewModel.onAction(SearchAction.OnSearchChange(""))
+        advanceUntilIdle()
+
+        assertFalse(viewModel.state.value.offerGitHubSearch)
+        assertNull(viewModel.state.value.totalCount)
     }
 
     @Test

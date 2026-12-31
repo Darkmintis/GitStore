@@ -39,6 +39,9 @@ class SearchViewModel(
     private var currentPage = 1
     private var searchDebounceJob: Job? = null
 
+    /** Set by the Search button. While the user is typing, only the catalog is searched. */
+    private var askGitHub = false
+
     private val _state = MutableStateFlow(SearchState())
     val state = _state
         .onStart {
@@ -126,14 +129,7 @@ class SearchViewModel(
 
     private fun performSearch(isInitial: Boolean = false) {
         if (_state.value.query.isBlank()) {
-            _state.update {
-                it.copy(
-                    isLoading = false,
-                    isLoadingMore = false,
-                    repositories = emptyList(),
-                    errorMessage = null
-                )
-            }
+            clearResults()
             return
         }
 
@@ -142,13 +138,19 @@ class SearchViewModel(
             currentPage = 1
         }
 
+        // Read now: the user may type on while this search is still starting.
+        val request = _state.value
+        val searchGitHub = askGitHub
+
         currentSearchJob = viewModelScope.launch {
             _state.update {
                 it.copy(
                     isLoading = isInitial,
                     isLoadingMore = !isInitial,
                     errorMessage = null,
-                    repositories = if (isInitial) emptyList() else it.repositories
+                    offerGitHubSearch = false,
+                    repositories = if (isInitial) emptyList() else it.repositories,
+                    totalCount = if (isInitial) null else it.totalCount
                 )
             }
 
@@ -168,10 +170,11 @@ class SearchViewModel(
 
                 searchRepository
                     .searchRepositories(
-                        query = _state.value.query,
-                        language = _state.value.selectedLanguage,
+                        query = request.query,
+                        language = request.selectedLanguage,
                         page = currentPage,
-                        sortBy = _state.value.selectedSortBy,
+                        sortBy = request.selectedSortBy,
+                        askGitHub = searchGitHub,
                     )
                     .collect { paginatedRepos ->
                         currentPage = paginatedRepos.nextPageIndex
@@ -213,11 +216,13 @@ class SearchViewModel(
                             }
 
                             val allRepos = mergedMap.values.toList()
+                            val catalogMiss = !searchGitHub && allRepos.isEmpty()
 
                             currentState.copy(
                                 repositories = allRepos,
                                 hasMorePages = paginatedRepos.hasMore,
-                                totalCount = allRepos.size,
+                                totalCount = allRepos.size.takeUnless { catalogMiss },
+                                offerGitHubSearch = catalogMiss,
                                 errorMessage = null
                             )
                         }
@@ -242,6 +247,20 @@ class SearchViewModel(
         }
     }
 
+    private fun clearResults() {
+        currentSearchJob?.cancel()
+        _state.update {
+            it.copy(
+                repositories = emptyList(),
+                isLoading = false,
+                isLoadingMore = false,
+                errorMessage = null,
+                totalCount = null,
+                offerGitHubSearch = false
+            )
+        }
+    }
+
     fun onAction(action: SearchAction) {
         when (action) {
             is SearchAction.OnLanguageSelected -> {
@@ -260,19 +279,15 @@ class SearchViewModel(
 
 
             is SearchAction.OnSearchChange -> {
+                if (action.query == _state.value.query) return
+
+                askGitHub = false
                 _state.update { it.copy(query = action.query) }
 
                 searchDebounceJob?.cancel()
 
                 if (action.query.isBlank()) {
-                    _state.update {
-                        it.copy(
-                            repositories = emptyList(),
-                            isLoading = false,
-                            isLoadingMore = false,
-                            errorMessage = null
-                        )
-                    }
+                    clearResults()
                 } else {
                     searchDebounceJob = viewModelScope.launch {
                         try {
@@ -293,6 +308,7 @@ class SearchViewModel(
             }
 
             SearchAction.OnSearchImeClick -> {
+                askGitHub = true
                 searchDebounceJob?.cancel()
                 currentPage = 1
                 performSearch(isInitial = true)
@@ -325,6 +341,7 @@ class SearchViewModel(
             }
 
             SearchAction.Retry -> {
+                askGitHub = true
                 currentPage = 1
                 searchDebounceJob?.cancel()
                 performSearch(isInitial = true)

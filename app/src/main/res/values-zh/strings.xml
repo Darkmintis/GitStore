@@ -110,6 +110,9 @@
     <string name="search_failed">搜索失败</string>
     <string name="no_repositories_found">未找到仓库</string>
     <string name="search_try_different_filters">请尝试其他关键词、语言或排序方式。</string>
+    <string name="search_catalog_miss_title">应用列表中没有</string>
+    <string name="search_catalog_miss_message">改为在整个 GitHub 中搜索。</string>
+    <string name="search_on_github">搜索 GitHub</string>
 
     <!-- Settings -->
     <string name="settings_title">设置</string>
