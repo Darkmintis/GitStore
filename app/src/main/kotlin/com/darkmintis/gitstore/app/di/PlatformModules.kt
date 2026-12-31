@@ -19,6 +19,7 @@ import com.darkmintis.gitstore.core.presentation.utils.AppLauncher
 import com.darkmintis.gitstore.core.presentation.utils.BrowserHelper
 import com.darkmintis.gitstore.core.presentation.utils.ClipboardHelper
 import com.darkmintis.gitstore.feature.auth.data.AndroidTokenStore
+import com.darkmintis.gitstore.feature.auth.data.KeystoreTokenCipher
 import com.darkmintis.gitstore.feature.auth.data.TokenStore
 import com.darkmintis.gitstore.core.data.services.AndroidDownloader
 import com.darkmintis.gitstore.core.data.services.AndroidFileLocationsProvider
@@ -75,7 +76,8 @@ val platformModule: Module = module {
 
     single<TokenStore> {
         AndroidTokenStore(
-            dataStore = get()
+            dataStore = get(),
+            cipher = KeystoreTokenCipher(),
         )
     }
 

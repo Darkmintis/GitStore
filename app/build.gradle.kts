@@ -180,8 +180,6 @@ dependencies {
     implementation(libs.sqlite.bundled)
     ksp(libs.androidx.room.compiler)
 
-    // Security
-    implementation(libs.androidx.security.crypto)
     implementation(libs.core.splashscreen)
 
     // Testing
