@@ -3,6 +3,7 @@ package com.darkmintis.gitstore.feature.search.presentation
 import app.cash.turbine.test
 import com.darkmintis.gitstore.R
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
+import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
 import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.testing.FakeFavouritesRepository
@@ -152,6 +153,31 @@ class SearchViewModelTest : MainDispatcherTest() {
         assertEquals(SearchScope.Name, searchRepository.lastScope)
         assertEquals(false, searchRepository.lastAskGitHub)
         assertEquals(2, searchRepository.searchCount)
+    }
+
+    @Test
+    fun `picking a filter closes its sheet, also when it was already selected`() = runViewModelTest {
+        val viewModel = createViewModel()
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        fun pick(open: SearchAction, choice: SearchAction) {
+            viewModel.onAction(open)
+            viewModel.onAction(choice)
+            val state = viewModel.state.value
+            assertFalse(
+                state.isScopeSheetVisible || state.isSortSheetVisible || state.isLanguageSheetVisible,
+                "sheet still open after $choice",
+            )
+        }
+
+        repeat(2) {
+            pick(SearchAction.OnToggleScopeSheetVisibility, SearchAction.OnScopeSelected(SearchScope.Name))
+            pick(SearchAction.OnToggleSortSheetVisibility, SearchAction.OnSortBySelected(SortBy.MostStars))
+            pick(
+                SearchAction.OnToggleLanguageSheetVisibility,
+                SearchAction.OnLanguageSelected(ProgrammingLanguage.Kotlin),
+            )
+        }
     }
 
     @Test

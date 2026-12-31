@@ -59,7 +59,6 @@ fun SortByBottomSheet(
                         .fillMaxWidth()
                         .clickable {
                             onSortBySelected(option)
-                            onDismissRequest()
                         }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -68,7 +67,6 @@ fun SortByBottomSheet(
                         selected = isSelected,
                         onClick = {
                             onSortBySelected(option)
-                            onDismissRequest()
                         }
                     )
                     Text(

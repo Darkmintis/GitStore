@@ -265,13 +265,9 @@ class SearchViewModel(
     fun onAction(action: SearchAction) {
         when (action) {
             is SearchAction.OnLanguageSelected -> {
+                _state.update { it.copy(isLanguageSheetVisible = false) }
                 if (_state.value.selectedLanguage != action.language) {
-                    _state.update {
-                        it.copy(
-                            selectedLanguage = action.language,
-                            isLanguageSheetVisible = false
-                        )
-                    }
+                    _state.update { it.copy(selectedLanguage = action.language) }
                     currentPage = 1
                     searchDebounceJob?.cancel()
                     performSearch(isInitial = true)
@@ -316,13 +312,9 @@ class SearchViewModel(
             }
 
             is SearchAction.OnSortBySelected -> {
+                _state.update { it.copy(isSortSheetVisible = false) }
                 if (_state.value.selectedSortBy != action.sortBy) {
-                    _state.update {
-                        it.copy(
-                            selectedSortBy = action.sortBy,
-                            isSortSheetVisible = false
-                        )
-                    }
+                    _state.update { it.copy(selectedSortBy = action.sortBy) }
                     currentPage = 1
                     searchDebounceJob?.cancel()
                     performSearch(isInitial = true)
@@ -330,13 +322,9 @@ class SearchViewModel(
             }
 
             is SearchAction.OnScopeSelected -> {
+                _state.update { it.copy(isScopeSheetVisible = false) }
                 if (_state.value.selectedScope != action.scope) {
-                    _state.update {
-                        it.copy(
-                            selectedScope = action.scope,
-                            isScopeSheetVisible = false
-                        )
-                    }
+                    _state.update { it.copy(selectedScope = action.scope) }
                     currentPage = 1
                     searchDebounceJob?.cancel()
                     performSearch(isInitial = true)

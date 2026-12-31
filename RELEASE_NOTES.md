@@ -11,6 +11,7 @@ Search works again, New and Popular load again, and you can manage your apps fro
 ### Fixed
 - Search returning no results, or being very slow (#6)
 - New and Popular not loading (#7)
+- Sort and Language menus reopening after you pick an option
 - Apps with "arm" in their name failing to install on some phones
 - The wrong APK being picked for your phone's processor
 - 32-bit-only apps failing to install on 64-bit phones that can run them

@@ -58,7 +58,6 @@ fun SearchScopeBottomSheet(
                         .fillMaxWidth()
                         .clickable {
                             onScopeSelected(option)
-                            onDismissRequest()
                         }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -67,7 +66,6 @@ fun SearchScopeBottomSheet(
                         selected = isSelected,
                         onClick = {
                             onScopeSelected(option)
-                            onDismissRequest()
                         }
                     )
                     Text(
