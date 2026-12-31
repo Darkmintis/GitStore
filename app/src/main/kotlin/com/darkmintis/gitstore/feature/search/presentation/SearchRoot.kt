@@ -233,7 +233,8 @@ fun SearchScreen(
                 LazyRow(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(vertical = 8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     item {
@@ -340,7 +341,8 @@ fun SearchScreen(
                         EmptyState(
                             title = stringResource(R.string.search_idle_title),
                             message = stringResource(R.string.search_idle_message),
-                            icon = Icons.Default.Search
+                            icon = Icons.Default.Search,
+                            modifier = Modifier.imePadding()
                         )
                     }
 
@@ -352,6 +354,7 @@ fun SearchScreen(
                             title = stringResource(R.string.search_catalog_miss_title),
                             message = stringResource(R.string.search_catalog_miss_message),
                             icon = Icons.Default.Search,
+                            modifier = Modifier.imePadding(),
                             actionText = stringResource(R.string.search_on_github),
                             onActionClick = { onAction(SearchAction.OnSearchImeClick) }
                         )
@@ -364,7 +367,8 @@ fun SearchScreen(
                         EmptyState(
                             title = stringResource(R.string.no_repositories_found),
                             message = stringResource(R.string.search_try_different_filters),
-                            icon = Icons.Default.Search
+                            icon = Icons.Default.Search,
+                            modifier = Modifier.imePadding()
                         )
                     }
                 }
