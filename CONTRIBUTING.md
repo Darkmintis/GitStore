@@ -11,7 +11,7 @@ Thank you for your interest in contributing to Git Store! This document provides
 ## Development Setup
 
 ### Requirements
-- JDK 17 or higher
+- JDK 21
 - Android Studio (latest stable version)
 - Git
 

@@ -33,7 +33,7 @@ Git Store is a lightweight app store for Android apps published on GitHub. Brows
 ## Features
 
 - Browse **Trending**, **New** and **Popular** GitHub repositories with Android releases
-- Search, filter by language, and sort by stars, forks or best match
+- Search by name, description or topic, filter by language, and sort by stars, forks or best match
 - Read release notes, READMEs, stats and developer profiles
 - Download and install APKs with background downloads and progress notifications
 - Track installed apps, check for updates, and update in bulk
