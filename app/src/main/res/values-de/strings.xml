@@ -414,4 +414,7 @@ Erlebnis frei
     <string name="error_check_updates">Es konntenicht nach Updates gesucht werden. Bitte versuchen Sie es erneut.</string>
     <string name="error_logout_failed">Abmelden nicht möglich. Bitte versuchen Sie es erneut.</string>
     <string name="details_warning_release">Das Repository wurde geladen, aber die Release-Informationen konnten nicht abgerufen werden.</string>
+    <string name="app_update_available_message">Git Store %1$s ist verfügbar. Jetzt aktualisieren, später oder diese Version ignorieren.</string>
+    <string name="later">Später</string>
+    <string name="ignore">Ignorieren</string>
 </resources>
