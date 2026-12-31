@@ -367,7 +367,7 @@ Erlebnis frei
 
     <!-- Developer Profile - Count Formatting -->
     <string name="count_millions">%1$dm</string>
-    <string name="count_thousands">%1 $dk</string>
+    <string name="count_thousands">%1$dk</string>
 
     <!-- Shared empty / offline / downloads polish -->
     <string name="you_are_offline">Du bist Offline</string>

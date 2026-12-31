@@ -14,6 +14,7 @@ Search works again, New and Popular load again, and you can manage your apps fro
 - Apps with "arm" in their name failing to install on some phones
 - The wrong APK being picked for your phone's processor
 - 32-bit-only apps failing to install on 64-bit phones that can run them
+- A crash in German when a list showed 1,000 or more stars or forks
 
 ### Security
 - Your GitHub sign-in is now stored encrypted. You stay signed in after updating; after restoring a backup to another phone, sign in again.
