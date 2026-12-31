@@ -216,7 +216,8 @@ val searchModule: Module = module {
         SearchRepositoryImpl(
             githubNetworkClient = get(),
             appStateManager = get(),
-            catalogSource = get(named("catalog")),
+            // Explicit type: the constructor asks for the interface, Koin registers the class.
+            catalogSource = get<CachedTrendingDataSource>(named("catalog")),
         )
     }
 
