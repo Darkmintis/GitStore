@@ -1,6 +1,6 @@
 # What's New in v1.5.0
 
-Search works again, New and Popular load again, and you can manage your apps from Downloads.
+Faster search with a new filter, and you can now manage your apps from Downloads.
 
 ### New
 - **Instant search** - results come from a built-in app list as you type, without using your GitHub request limit. If an app isn't listed, tap **Search GitHub**.
