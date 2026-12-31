@@ -16,8 +16,6 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
       
     - name: Set up JDK 21
       uses: actions/setup-java@v4
@@ -77,13 +75,9 @@ jobs:
         else
           BODY="Release ${{ github.ref_name }}"
         fi
-        CREDITS=$(python3 scripts/release_credits.py "${{ github.ref_name }}")
         {
           echo "body<<EOF"
           printf '%s\n' "$BODY"
-          if [ -n "$CREDITS" ]; then
-            printf '%s\n' "$CREDITS"
-          fi
           echo "EOF"
         } >> "$GITHUB_OUTPUT"
       
