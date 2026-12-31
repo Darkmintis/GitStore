@@ -175,6 +175,7 @@ class SearchViewModel(
                         page = currentPage,
                         sortBy = request.selectedSortBy,
                         askGitHub = searchGitHub,
+                        scope = request.selectedScope,
                     )
                     .collect { paginatedRepos ->
                         currentPage = paginatedRepos.nextPageIndex
@@ -325,6 +326,26 @@ class SearchViewModel(
                     currentPage = 1
                     searchDebounceJob?.cancel()
                     performSearch(isInitial = true)
+                }
+            }
+
+            is SearchAction.OnScopeSelected -> {
+                if (_state.value.selectedScope != action.scope) {
+                    _state.update {
+                        it.copy(
+                            selectedScope = action.scope,
+                            isScopeSheetVisible = false
+                        )
+                    }
+                    currentPage = 1
+                    searchDebounceJob?.cancel()
+                    performSearch(isInitial = true)
+                }
+            }
+
+            SearchAction.OnToggleScopeSheetVisibility -> {
+                _state.update {
+                    it.copy(isScopeSheetVisible = !it.isScopeSheetVisible)
                 }
             }
 

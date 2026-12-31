@@ -113,6 +113,10 @@
     <string name="search_catalog_miss_title">Нет в списке приложений</string>
     <string name="search_catalog_miss_message">Поищите по всему GitHub.</string>
     <string name="search_on_github">Искать на GitHub</string>
+    <string name="search_in">Где искать</string>
+    <string name="search_scope_all">Во всех полях</string>
+    <string name="search_scope_name">Только название</string>
+    <string name="search_scope_name_description">Название и описание</string>
 
     <!-- Settings -->
     <string name="settings_title">Настройки</string>

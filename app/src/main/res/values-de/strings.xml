@@ -113,6 +113,10 @@ Erlebnis frei
     <string name="search_catalog_miss_title">Nicht in der App-Liste</string>
     <string name="search_catalog_miss_message">Stattdessen auf ganz GitHub danach suchen.</string>
     <string name="search_on_github">Auf GitHub suchen</string>
+    <string name="search_in">Suchen in</string>
+    <string name="search_scope_all">Alle Felder</string>
+    <string name="search_scope_name">Nur Name</string>
+    <string name="search_scope_name_description">Name + Beschreibung</string>
 
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>

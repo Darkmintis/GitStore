@@ -112,6 +112,10 @@
     <string name="search_catalog_miss_title">Not in the app list</string>
     <string name="search_catalog_miss_message">Search all of GitHub for it instead.</string>
     <string name="search_on_github">Search GitHub</string>
+    <string name="search_in">Search in</string>
+    <string name="search_scope_all">All fields</string>
+    <string name="search_scope_name">Name only</string>
+    <string name="search_scope_name_description">Name + description</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>

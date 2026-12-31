@@ -3,6 +3,7 @@ package com.darkmintis.gitstore.feature.search.presentation
 import app.cash.turbine.test
 import com.darkmintis.gitstore.R
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.testing.FakeFavouritesRepository
 import com.darkmintis.gitstore.testing.FakeInstalledAppsRepository
@@ -133,6 +134,24 @@ class SearchViewModelTest : MainDispatcherTest() {
 
         assertFalse(viewModel.state.value.offerGitHubSearch)
         assertNull(viewModel.state.value.totalCount)
+    }
+
+    @Test
+    fun `changing the scope searches again without asking GitHub`() = runViewModelTest {
+        val searchRepository = FakeSearchRepository()
+        val viewModel = createViewModel(searchRepository)
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.onAction(SearchAction.OnSearchChange("termux"))
+        advanceUntilIdle()
+        assertEquals(SearchScope.All, searchRepository.lastScope)
+
+        viewModel.onAction(SearchAction.OnScopeSelected(SearchScope.Name))
+        advanceUntilIdle()
+
+        assertEquals(SearchScope.Name, searchRepository.lastScope)
+        assertEquals(false, searchRepository.lastAskGitHub)
+        assertEquals(2, searchRepository.searchCount)
     }
 
     @Test

@@ -35,6 +35,7 @@ import com.darkmintis.gitstore.feature.search.data.repository.dto.GithubReleaseN
 import com.darkmintis.gitstore.feature.search.data.repository.dto.hasPublishedApk
 import com.darkmintis.gitstore.feature.search.data.repository.utils.LruCache
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.feature.search.domain.repository.SearchRepository
 import com.darkmintis.gitstore.network.RateLimitException
@@ -112,13 +113,14 @@ class SearchRepositoryImpl(
         page: Int,
         sortBy: SortBy,
         askGitHub: Boolean,
+        scope: SearchScope,
     ): Flow<PaginatedRepos> = channelFlow {
-        val searchQuery = buildSearchQuery(query, language)
+        val searchQuery = buildSearchQuery(query, language, scope)
         val (sort, order) = sortBy.toGithubParams()
 
         // Local catalog first: instant, and costs no GitHub API calls.
         val local = if (page == 1 && query.isNotBlank()) {
-            searchCatalog(loadCatalog(), query, language, sortBy)
+            searchCatalog(loadCatalog(), query, language, sortBy, scope)
         } else {
             emptyList()
         }
@@ -327,7 +329,7 @@ class SearchRepositoryImpl(
 }
 
 /**
- * Case-insensitive match of every query word against name, description and topics.
+ * Case-insensitive match of every query word against the parts of a repo that [scope] covers.
  * Pure function so it can be unit-tested without a network.
  */
 internal fun searchCatalog(
@@ -335,11 +337,20 @@ internal fun searchCatalog(
     query: String,
     language: ProgrammingLanguage,
     sortBy: SortBy,
+    scope: SearchScope = SearchScope.All,
 ): List<GithubRepoSummary> {
     val words = query.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (words.isEmpty()) return emptyList()
+    // A narrow scope leaves the owner out, unless the query is written as "owner/repo".
+    val withOwner = scope == SearchScope.All || '/' in query
     val hits = catalog.filter { repo ->
-        val haystack = "${repo.fullName} ${repo.description.orEmpty()} ${repo.topics.orEmpty().joinToString(" ")}".lowercase()
+        val name = if (withOwner) repo.fullName else repo.name
+        val haystack = when (scope) {
+            SearchScope.Name -> name
+            SearchScope.NameAndDescription -> "$name ${repo.description.orEmpty()}"
+            SearchScope.All ->
+                "$name ${repo.description.orEmpty()} ${repo.topics.orEmpty().joinToString(" ")}"
+        }.lowercase()
         words.all { it in haystack } &&
             (language == ProgrammingLanguage.All || language.queryValue == null ||
                 repo.language.equals(language.queryValue, ignoreCase = true))
@@ -399,12 +410,13 @@ private fun nameRank(name: String, needle: String): Int = when {
 }
 
 /**
- * Quoted term, name+description, allow forks.
+ * Quoted term, limited to what [scope] covers, allow forks.
  * `fork:false` was dropping mirrors/forks that still ship APKs.
  */
 internal fun buildSearchQuery(
     userQuery: String,
-    language: ProgrammingLanguage
+    language: ProgrammingLanguage,
+    scope: SearchScope = SearchScope.All,
 ): String {
     val clean = userQuery.trim()
     val q = if (clean.isBlank()) {
@@ -412,7 +424,11 @@ internal fun buildSearchQuery(
     } else {
         "\"$clean\""
     }
-    val scope = " in:name,description"
+    val fields = when (scope) {
+        SearchScope.All -> " in:name,description,topics"
+        SearchScope.Name -> " in:name"
+        SearchScope.NameAndDescription -> " in:name,description"
+    }
     val common = " archived:false fork:true"
 
     val languageFilter = if (language != ProgrammingLanguage.All && language.queryValue != null) {
@@ -421,5 +437,5 @@ internal fun buildSearchQuery(
         ""
     }
 
-    return ("$q$scope$common" + languageFilter).trim()
+    return ("$q$fields$common" + languageFilter).trim()
 }

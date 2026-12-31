@@ -113,6 +113,10 @@
     <string name="search_catalog_miss_title">アプリ一覧にありません</string>
     <string name="search_catalog_miss_message">代わりに GitHub 全体から検索します。</string>
     <string name="search_on_github">GitHub を検索</string>
+    <string name="search_in">検索対象</string>
+    <string name="search_scope_all">すべての項目</string>
+    <string name="search_scope_name">名前のみ</string>
+    <string name="search_scope_name_description">名前と説明</string>
 
     <!-- Settings -->
     <string name="settings_title">設定</string>

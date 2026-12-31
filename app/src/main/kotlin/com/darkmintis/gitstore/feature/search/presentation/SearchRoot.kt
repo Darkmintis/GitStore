@@ -77,8 +77,10 @@ import com.darkmintis.gitstore.core.presentation.components.OfflineAwareErrorSta
 import com.darkmintis.gitstore.core.presentation.components.RepositoryCard
 import com.darkmintis.gitstore.core.presentation.theme.GithubStoreTheme
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.feature.search.presentation.components.LanguageFilterBottomSheet
+import com.darkmintis.gitstore.feature.search.presentation.components.SearchScopeBottomSheet
 import com.darkmintis.gitstore.feature.search.presentation.components.SortByBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -99,6 +101,18 @@ fun SearchRoot(
             },
             onDismissRequest = {
                 viewModel.onAction(SearchAction.OnToggleLanguageSheetVisibility)
+            }
+        )
+    }
+
+    if (state.isScopeSheetVisible) {
+        SearchScopeBottomSheet(
+            selectedScope = state.selectedScope,
+            onScopeSelected = { scope ->
+                viewModel.onAction(SearchAction.OnScopeSelected(scope))
+            },
+            onDismissRequest = {
+                viewModel.onAction(SearchAction.OnToggleScopeSheetVisibility)
             }
         )
     }
@@ -215,13 +229,28 @@ fun SearchScreen(
                     state = state,
                     focusRequester = focusRequester
                 )
-                // Language filter chip
+                // Filter chips
                 LazyRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    item {
+                        FilterChip(
+                            selected = state.selectedScope != SearchScope.All,
+                            onClick = { onAction(SearchAction.OnToggleScopeSheetVisibility) },
+                            label = { Text(stringResource(state.selectedScope.label())) },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.KeyboardArrowDown,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        )
+                    }
+
                     item {
                         FilterChip(
                             selected = state.selectedLanguage != ProgrammingLanguage.All,

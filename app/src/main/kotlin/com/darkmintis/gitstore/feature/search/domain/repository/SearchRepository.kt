@@ -3,6 +3,7 @@ package com.darkmintis.gitstore.feature.search.domain.repository
 import kotlinx.coroutines.flow.Flow
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 
 interface SearchRepository {
@@ -18,5 +19,6 @@ interface SearchRepository {
         page: Int,
         sortBy: SortBy = SortBy.BestMatch,
         askGitHub: Boolean = true,
+        scope: SearchScope = SearchScope.All,
     ): Flow<PaginatedRepos>
 }

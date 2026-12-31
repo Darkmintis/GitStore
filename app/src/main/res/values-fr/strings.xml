@@ -109,6 +109,10 @@
     <string name="search_catalog_miss_title">Absent de la liste des apps</string>
     <string name="search_catalog_miss_message">Cherchez-le plutôt sur tout GitHub.</string>
     <string name="search_on_github">Rechercher sur GitHub</string>
+    <string name="search_in">Rechercher dans</string>
+    <string name="search_scope_all">Tous les champs</string>
+    <string name="search_scope_name">Nom seulement</string>
+    <string name="search_scope_name_description">Nom + description</string>
 
     <!-- Settings -->
     <string name="settings_title">Paramètres</string>

@@ -113,6 +113,10 @@
     <string name="search_catalog_miss_title">应用列表中没有</string>
     <string name="search_catalog_miss_message">改为在整个 GitHub 中搜索。</string>
     <string name="search_on_github">搜索 GitHub</string>
+    <string name="search_in">搜索范围</string>
+    <string name="search_scope_all">全部字段</string>
+    <string name="search_scope_name">仅名称</string>
+    <string name="search_scope_name_description">名称和描述</string>
 
     <!-- Settings -->
     <string name="settings_title">设置</string>
