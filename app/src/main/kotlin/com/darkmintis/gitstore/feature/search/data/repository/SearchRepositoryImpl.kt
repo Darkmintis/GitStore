@@ -32,6 +32,7 @@ import com.darkmintis.gitstore.core.data.model.GithubRepoNetworkModel
 import com.darkmintis.gitstore.core.data.model.GithubRepoSearchResponse
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
 import com.darkmintis.gitstore.feature.search.data.repository.dto.GithubReleaseNetworkModel
+import com.darkmintis.gitstore.feature.search.data.repository.dto.hasPublishedApk
 import com.darkmintis.gitstore.feature.search.data.repository.utils.LruCache
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
@@ -280,17 +281,7 @@ class SearchRepositoryImpl(
             val allReleases = releasesResult.getOrNull()
                 ?: return InstallerCheck.Unknown
 
-            fun hasApk(release: GithubReleaseNetworkModel): Boolean =
-                release.assets.any { asset -> asset.name.lowercase().endsWith(".apk") }
-
-            // Prefer stable; fall back to a prerelease with APKs (common for active apps).
-            val release = allReleases.firstOrNull { candidate ->
-                candidate.draft != true && candidate.prerelease != true && hasApk(candidate)
-            } ?: allReleases.firstOrNull { candidate ->
-                candidate.draft != true && hasApk(candidate)
-            }
-
-            if (release != null) {
+            if (allReleases.hasPublishedApk()) {
                 InstallerCheck.Hit(repo.toSummary())
             } else {
                 InstallerCheck.Miss

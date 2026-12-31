@@ -131,9 +131,9 @@ val coreModule: Module = module {
             themesRepository = get(),
             appStateManager = get(),
             installedAppsRepository = get(),
-            packageMonitor = get(),
             updatePreferences = get(),
             browserHelper = get(),
+            syncInstalledAppsUseCase = get(),
         )
     }
 }

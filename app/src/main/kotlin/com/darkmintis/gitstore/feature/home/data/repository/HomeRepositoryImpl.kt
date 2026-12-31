@@ -24,8 +24,6 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
 import com.darkmintis.gitstore.app.app_state.AppStateManager
 import com.darkmintis.gitstore.core.domain.model.GithubRepoSummary
 import com.darkmintis.gitstore.core.data.mappers.toSummary
@@ -37,6 +35,8 @@ import com.darkmintis.gitstore.feature.home.data.data_source.TrendingResult
 import com.darkmintis.gitstore.feature.home.data.data_source.toGithubRepoSummary
 import com.darkmintis.gitstore.feature.home.domain.repository.HomeRepository
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
+import com.darkmintis.gitstore.feature.search.data.repository.dto.GithubReleaseNetworkModel
+import com.darkmintis.gitstore.feature.search.data.repository.dto.hasPublishedApk
 import com.darkmintis.gitstore.network.RateLimitException
 import com.darkmintis.gitstore.network.safeApiCall
 
@@ -54,7 +54,18 @@ class HomeRepositoryImpl(
         forceRefresh: Boolean,
         isOffline: Boolean,
     ): Flow<PaginatedRepos> =
-        cdnFlow(cachedDataSource, page, forceRefresh, isOffline) { searchReposWithInstallersFlow(page) }
+        cdnFlow(cachedDataSource, page, forceRefresh, isOffline) {
+            val oneWeekAgo = DateClock.System.now()
+                .minus(7.days)
+                .toLocalDateTime(TimeZone.UTC)
+                .date
+            searchReposWithInstallersFlow(
+                baseQuery = "stars:>500 archived:false pushed:>=$oneWeekAgo",
+                sort = "stars",
+                order = "desc",
+                startPage = page,
+            )
+        }
 
     /**
      * Serves a GitStore-data list (saved copy first, then jsDelivr). The live GitHub flow is
@@ -115,150 +126,6 @@ class HomeRepositoryImpl(
 
         emitAll(live())
 
-    }.flowOn(Dispatchers.IO)
-
-    private fun searchReposWithInstallersFlow(startPage: Int): Flow<PaginatedRepos> = flow {
-        val oneWeekAgo = DateClock.System.now()
-            .minus(7.days)
-            .toLocalDateTime(TimeZone.UTC)
-            .date
-
-        val results = mutableListOf<GithubRepoSummary>()
-        var currentApiPage = startPage
-        val perPage = 100
-        val semaphore = Semaphore(25)
-        val maxPagesToFetch = 5
-        var pagesFetchedCount = 0
-        var lastEmittedCount = 0
-        val desiredCount = 10
-
-        val query = buildSimplifiedQuery("stars:>500 archived:false pushed:>=$oneWeekAgo")
-        Logger.d { "Live API Query: $query | Page: $startPage" }
-
-        while (results.size < desiredCount && pagesFetchedCount < maxPagesToFetch) {
-            currentCoroutineContext().ensureActive()
-
-            try {
-                val response = githubNetworkClient.safeApiCall<GithubRepoSearchResponse>(
-                    rateLimitHandler = appStateManager.rateLimitHandler,
-                    autoRetryOnRateLimit = false
-                ) {
-                    get("/search/repositories") {
-                        parameter("q", query)
-                        parameter("sort", "stars")
-                        parameter("order", "desc")
-                        parameter("per_page", perPage)
-                        parameter("page", currentApiPage)
-                    }
-                }.getOrElse { error ->
-                    Logger.e { "Search request failed: ${error.message}" }
-
-                    if (error is RateLimitException) {
-                        appStateManager.updateRateLimit(error.rateLimitInfo)
-                    }
-
-                    throw error
-                }
-
-                Logger.d { "API Page $currentApiPage: Got ${response.items.size} repos" }
-
-                if (response.items.isEmpty()) {
-                    Logger.d { "No more items from API, breaking" }
-                    break
-                }
-
-                val candidates = response.items
-                    .map { repo -> repo to calculatePlatformScore(repo) }
-                    .filter { it.second > 0 }
-                    .take(50)
-                    .map { it.first }
-
-                Logger.d { "Checking ${candidates.size} candidates for installers" }
-
-                coroutineScope {
-                    val deferredResults = candidates.map { repo ->
-                        async {
-                            semaphore.withPermit {
-                                withTimeoutOrNull(5000) {
-                                    checkRepoHasInstallers(repo)
-                                }
-                            }
-                        }
-                    }
-
-                    for (deferred in deferredResults) {
-                        currentCoroutineContext().ensureActive()
-
-                        val result = deferred.await()
-                        if (result != null) {
-                            results.add(result)
-                            Logger.d { "Found installer repo: ${result.fullName} (${results.size}/$desiredCount)" }
-
-                            if (results.size % 3 == 0 || results.size >= desiredCount) {
-                                val newItems = results.subList(lastEmittedCount, results.size)
-
-                                if (newItems.isNotEmpty()) {
-                                    emit(
-                                        PaginatedRepos(
-                                            repos = newItems.toList(),
-                                            hasMore = true,
-                                            nextPageIndex = currentApiPage + 1
-                                        )
-                                    )
-                                    Logger.d { "Emitted ${newItems.size} repos (total: ${results.size})" }
-                                    lastEmittedCount = results.size
-                                }
-                            }
-
-                            if (results.size >= desiredCount) {
-                                Logger.d { "Reached desired count, breaking" }
-                                break
-                            }
-                        }
-                    }
-                }
-
-                if (results.size >= desiredCount || response.items.size < perPage) {
-                    Logger.d { "Breaking: results=${results.size}, response size=${response.items.size}" }
-                    break
-                }
-
-                currentApiPage++
-                pagesFetchedCount++
-
-            } catch (e: RateLimitException) {
-                Logger.e { "Rate limited during search" }
-                break
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Logger.e { "Search failed: ${e.message}" }
-                e.printStackTrace()
-                break
-            }
-        }
-
-        if (results.size > lastEmittedCount) {
-            val finalBatch = results.subList(lastEmittedCount, results.size)
-            val finalHasMore = pagesFetchedCount < maxPagesToFetch && results.size >= desiredCount
-            emit(
-                PaginatedRepos(
-                    repos = finalBatch.toList(),
-                    hasMore = finalHasMore,
-                    nextPageIndex = if (finalHasMore) currentApiPage + 1 else currentApiPage
-                )
-            )
-            Logger.d { "Final emit: ${finalBatch.size} repos (total: ${results.size})" }
-        } else if (results.isEmpty()) {
-            emit(
-                PaginatedRepos(
-                    repos = emptyList(),
-                    hasMore = false,
-                    nextPageIndex = currentApiPage
-                )
-            )
-            Logger.d { "No results found" }
-        }
     }.flowOn(Dispatchers.IO)
 
         override fun getNew(
@@ -560,32 +427,9 @@ class HomeRepositoryImpl(
             }
             val allReleases = releasesResult.getOrNull() ?: return null
 
-            fun hasApk(release: GithubReleaseNetworkModel) =
-                release.assets.any { it.name.lowercase().endsWith(".apk") }
-
-            // Prefer stable; fall back to a prerelease with APKs (same rule as search).
-            val release = allReleases.firstOrNull { it.draft != true && it.prerelease != true && hasApk(it) }
-                ?: allReleases.firstOrNull { it.draft != true && hasApk(it) }
-
-            if (release != null) repo.toSummary() else null
+            if (allReleases.hasPublishedApk()) repo.toSummary() else null
         } catch (e: Exception) {
             null
         }
     }
-
-    @Serializable
-    private data class GithubReleaseNetworkModel(
-        val assets: List<AssetNetworkModel>,
-        val draft: Boolean? = null,
-        val prerelease: Boolean? = null,
-        @SerialName("published_at") val publishedAt: String? = null
-    )
-
-    @Serializable
-    private data class AssetNetworkModel(
-        val name: String
-    )
 }
-
-
-
