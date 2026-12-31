@@ -5,7 +5,10 @@ import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.parameter
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
@@ -13,6 +16,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
@@ -21,15 +25,17 @@ import kotlinx.coroutines.withTimeoutOrNull
 import com.darkmintis.gitstore.app.app_state.AppStateManager
 import com.darkmintis.gitstore.core.domain.model.GithubRepoSummary
 import com.darkmintis.gitstore.core.data.mappers.toSummary
-import com.darkmintis.gitstore.feature.home.data.data_source.CachedTrendingDataSource
+import com.darkmintis.gitstore.feature.home.data.data_source.SnapshotSource
 import com.darkmintis.gitstore.feature.home.data.data_source.TrendingResult
 import com.darkmintis.gitstore.feature.home.data.data_source.toGithubRepoSummary
 import com.darkmintis.gitstore.core.data.model.GithubRepoNetworkModel
 import com.darkmintis.gitstore.core.data.model.GithubRepoSearchResponse
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
 import com.darkmintis.gitstore.feature.search.data.repository.dto.GithubReleaseNetworkModel
+import com.darkmintis.gitstore.feature.search.data.repository.dto.hasPublishedApk
 import com.darkmintis.gitstore.feature.search.data.repository.utils.LruCache
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.feature.search.domain.repository.SearchRepository
 import com.darkmintis.gitstore.network.RateLimitException
@@ -43,10 +49,14 @@ import com.darkmintis.gitstore.network.safeApiCall
 class SearchRepositoryImpl(
     private val githubNetworkClient: HttpClient,
     private val appStateManager: AppStateManager,
-    private val catalogSource: CachedTrendingDataSource,
+    private val catalogSource: SnapshotSource,
+    private val downloadScope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
+    private val clock: () -> Long = System::currentTimeMillis,
 ) : SearchRepository {
+    @Volatile
     private var catalog: TrendingResult? = null
-    private var lastCatalogAttemptMs = 0L
+    private var catalogDownload: Job? = null
+    private var lastCatalogAttemptMs: Long? = null
     private val catalogMutex = Mutex()
 
     private val releaseCheckCache = LruCache<String, GithubRepoSummary>(maxSize = 500)
@@ -59,26 +69,42 @@ class SearchRepositoryImpl(
         const val MAX_AUTO_SKIP_PAGES = 3
 
         /**
-         * Release checks cost one API call each (60/hr anonymous), so when the live search is
-         * only a fallback for a catalog miss, probe just the best name matches.
+         * Release checks cost one API call each (60/hr anonymous), so the live search probes
+         * only the best name matches of each page.
          */
         const val LIVE_VERIFY_CAP = 20
         const val CATALOG_RETRY_MS = 60 * 60 * 1000L
+        const val EMPTY_CATALOG_RETRY_MS = 60 * 1000L
     }
 
-    /** GitStore-data catalog: memory → disk → jsDelivr. Empty when nothing is reachable. */
-    private suspend fun loadCatalog(): List<GithubRepoSummary> = catalogMutex.withLock {
-        var current = catalog ?: catalogSource.loadCached()
-        val stale = current == null || !catalogSource.isFresh(current)
-        val now = System.currentTimeMillis()
-        // Retry at most hourly: right after midnight the CDN may still serve yesterday's file.
-        if (stale && now - lastCatalogAttemptMs > CATALOG_RETRY_MS) {
-            lastCatalogAttemptMs = now
-            val fresh = catalogSource.refresh()
-            if (fresh.hasData) current = fresh
+    /**
+     * GitStore-data catalog: memory → disk → jsDelivr. Empty when nothing is reachable.
+     *
+     * A search is cancelled by the next keystroke, so the download runs in [downloadScope]:
+     * cancelling a search only stops it waiting.
+     */
+    private suspend fun loadCatalog(): List<GithubRepoSummary> {
+        val download = catalogMutex.withLock {
+            val saved = catalog ?: catalogSource.loadCached()
+            catalog = saved
+            val stale = saved == null || !catalogSource.isFresh(saved)
+            // With a saved copy, retry hourly: right after midnight the CDN may still serve
+            // yesterday's file. With nothing saved, retry much sooner.
+            val retryAfter = if (saved == null) EMPTY_CATALOG_RETRY_MS else CATALOG_RETRY_MS
+            val now = clock()
+            val due = lastCatalogAttemptMs?.let { now - it >= retryAfter } ?: true
+            if (stale && due && catalogDownload?.isActive != true) {
+                lastCatalogAttemptMs = now
+                catalogDownload = downloadScope.launch {
+                    val fresh = catalogSource.refresh()
+                    if (fresh.hasData) catalog = fresh
+                }
+            }
+            catalogDownload
         }
-        catalog = current
-        current?.repos?.map { it.toGithubRepoSummary() }.orEmpty()
+        // Only wait when there is nothing to answer with yet.
+        if (catalog == null) download?.join()
+        return catalog?.repos?.map { it.toGithubRepoSummary() }.orEmpty()
     }
 
     override fun searchRepositories(
@@ -86,29 +112,30 @@ class SearchRepositoryImpl(
         language: ProgrammingLanguage,
         page: Int,
         sortBy: SortBy,
+        askGitHub: Boolean,
+        scope: SearchScope,
     ): Flow<PaginatedRepos> = channelFlow {
-        val searchQuery = buildSearchQuery(query, language)
+        val searchQuery = buildSearchQuery(query, language, scope)
         val (sort, order) = sortBy.toGithubParams()
 
         // Local catalog first: instant, and costs no GitHub API calls.
-        var catalogLoaded = false
-        if (page == 1 && query.isNotBlank()) {
-            val all = loadCatalog()
-            catalogLoaded = all.isNotEmpty()
-            val local = searchCatalog(all, query, language, sortBy)
-            if (local.isNotEmpty()) {
-                // A catalog hit is enough: the live search would spend the whole rate limit
-                // on release checks just to add lower-ranked repos.
-                send(
-                    PaginatedRepos(
-                        repos = local,
-                        hasMore = false,
-                        nextPageIndex = 2,
-                        totalCount = local.size,
-                    )
+        val local = if (page == 1 && query.isNotBlank()) {
+            searchCatalog(loadCatalog(), query, language, sortBy, scope)
+        } else {
+            emptyList()
+        }
+        // A catalog hit is enough: the live search would spend the whole rate limit
+        // on release checks just to add lower-ranked repos.
+        if (local.isNotEmpty() || !askGitHub) {
+            send(
+                PaginatedRepos(
+                    repos = local,
+                    hasMore = false,
+                    nextPageIndex = 2,
+                    totalCount = local.size,
                 )
-                return@channelFlow
-            }
+            )
+            return@channelFlow
         }
 
         try {
@@ -156,11 +183,7 @@ class SearchRepositoryImpl(
                     return@channelFlow
                 }
 
-                val candidates = if (catalogLoaded) {
-                    rankByName(response.items, query).take(LIVE_VERIFY_CAP)
-                } else {
-                    response.items
-                }
+                val candidates = rankByName(response.items, query).take(LIVE_VERIFY_CAP)
                 val verified = verifyBatch(candidates)
 
                 if (verified.isNotEmpty()) {
@@ -263,17 +286,7 @@ class SearchRepositoryImpl(
             val allReleases = releasesResult.getOrNull()
                 ?: return InstallerCheck.Unknown
 
-            fun hasApk(release: GithubReleaseNetworkModel): Boolean =
-                release.assets.any { asset -> asset.name.lowercase().endsWith(".apk") }
-
-            // Prefer stable; fall back to a prerelease with APKs (common for active apps).
-            val release = allReleases.firstOrNull { candidate ->
-                candidate.draft != true && candidate.prerelease != true && hasApk(candidate)
-            } ?: allReleases.firstOrNull { candidate ->
-                candidate.draft != true && hasApk(candidate)
-            }
-
-            if (release != null) {
+            if (allReleases.hasPublishedApk()) {
                 InstallerCheck.Hit(repo.toSummary())
             } else {
                 InstallerCheck.Miss
@@ -316,7 +329,7 @@ class SearchRepositoryImpl(
 }
 
 /**
- * Case-insensitive match of every query word against name, description and topics.
+ * Case-insensitive match of every query word against the parts of a repo that [scope] covers.
  * Pure function so it can be unit-tested without a network.
  */
 internal fun searchCatalog(
@@ -324,11 +337,20 @@ internal fun searchCatalog(
     query: String,
     language: ProgrammingLanguage,
     sortBy: SortBy,
+    scope: SearchScope = SearchScope.All,
 ): List<GithubRepoSummary> {
     val words = query.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (words.isEmpty()) return emptyList()
+    // A narrow scope leaves the owner out, unless the query is written as "owner/repo".
+    val withOwner = scope == SearchScope.All || '/' in query
     val hits = catalog.filter { repo ->
-        val haystack = "${repo.fullName} ${repo.description.orEmpty()} ${repo.topics.orEmpty().joinToString(" ")}".lowercase()
+        val name = if (withOwner) repo.fullName else repo.name
+        val haystack = when (scope) {
+            SearchScope.Name -> name
+            SearchScope.NameAndDescription -> "$name ${repo.description.orEmpty()}"
+            SearchScope.All ->
+                "$name ${repo.description.orEmpty()} ${repo.topics.orEmpty().joinToString(" ")}"
+        }.lowercase()
         words.all { it in haystack } &&
             (language == ProgrammingLanguage.All || language.queryValue == null ||
                 repo.language.equals(language.queryValue, ignoreCase = true))
@@ -388,12 +410,13 @@ private fun nameRank(name: String, needle: String): Int = when {
 }
 
 /**
- * Quoted term, name+description, allow forks.
+ * Quoted term, limited to what [scope] covers, allow forks.
  * `fork:false` was dropping mirrors/forks that still ship APKs.
  */
 internal fun buildSearchQuery(
     userQuery: String,
-    language: ProgrammingLanguage
+    language: ProgrammingLanguage,
+    scope: SearchScope = SearchScope.All,
 ): String {
     val clean = userQuery.trim()
     val q = if (clean.isBlank()) {
@@ -401,7 +424,11 @@ internal fun buildSearchQuery(
     } else {
         "\"$clean\""
     }
-    val scope = " in:name,description"
+    val fields = when (scope) {
+        SearchScope.All -> " in:name,description,topics"
+        SearchScope.Name -> " in:name"
+        SearchScope.NameAndDescription -> " in:name,description"
+    }
     val common = " archived:false fork:true"
 
     val languageFilter = if (language != ProgrammingLanguage.All && language.queryValue != null) {
@@ -410,5 +437,5 @@ internal fun buildSearchQuery(
         ""
     }
 
-    return ("$q$scope$common" + languageFilter).trim()
+    return ("$q$fields$common" + languageFilter).trim()
 }

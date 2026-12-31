@@ -14,20 +14,20 @@ import kotlinx.coroutines.launch
 import com.darkmintis.gitstore.app.app_state.AppStateManager
 import com.darkmintis.gitstore.core.data.GitStoreSelfUpdate
 import com.darkmintis.gitstore.core.data.GitStoreUpdatePreferences
-import com.darkmintis.gitstore.core.data.services.PackageMonitor
 import com.darkmintis.gitstore.core.data.data_source.TokenDataSource
 import com.darkmintis.gitstore.core.domain.repository.InstalledAppsRepository
 import com.darkmintis.gitstore.core.domain.repository.ThemesRepository
+import com.darkmintis.gitstore.core.domain.use_cases.SyncInstalledAppsUseCase
 import com.darkmintis.gitstore.core.presentation.utils.BrowserHelper
 
 class MainViewModel(
     private val tokenDataSource: TokenDataSource,
     private val themesRepository: ThemesRepository,
     private val appStateManager: AppStateManager,
-    private val packageMonitor: PackageMonitor,
     private val installedAppsRepository: InstalledAppsRepository,
     private val updatePreferences: GitStoreUpdatePreferences,
     private val browserHelper: BrowserHelper,
+    private val syncInstalledAppsUseCase: SyncInstalledAppsUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(MainState())
@@ -97,42 +97,8 @@ class MainViewModel(
             }
         }
         viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val installedPackageNames = packageMonitor.getAllInstalledPackageNames()
-
-                val appsInDb = installedAppsRepository.getAllInstalledApps().first()
-
-                appsInDb.forEach { app ->
-                    if (!installedPackageNames.contains(app.packageName)) {
-                        Logger.d { "App ${app.packageName} no longer installed (not in system packages), removing from DB" }
-                        installedAppsRepository.deleteInstalledApp(app.packageName)
-                    } else if (app.installedVersionName == null) {  // Migrate only if new fields unset
-                        val systemInfo = packageMonitor.getInstalledPackageInfo(app.packageName)
-                        if (systemInfo != null) {
-                            installedAppsRepository.updateApp(app.copy(
-                                installedVersionName = systemInfo.versionName,
-                                installedVersionCode = systemInfo.versionCode,
-                                latestVersionName = systemInfo.versionName,
-                                latestVersionCode = systemInfo.versionCode
-                            ))
-                            Logger.d { "Migrated ${app.packageName}: set versionName/code from system" }
-                        } else {
-                            installedAppsRepository.updateApp(app.copy(
-                                installedVersionName = app.installedVersion,
-                                installedVersionCode = 0L,
-                                latestVersionName = app.installedVersion,
-                                latestVersionCode = 0L
-                            ))
-                            Logger.d { "Migrated ${app.packageName}: fallback to tag as versionName" }
-                        }
-                    }
-                }
-
-                Logger.d { "Robust system existence sync and data migration completed" }
-            } catch (e: Exception) {
-                Logger.e { "Failed to sync existence or migrate data: ${e.message}" }
-            }
-
+            // Drop uninstalled apps first so they are not checked for updates.
+            syncInstalledAppsUseCase()
             installedAppsRepository.checkAllForUpdates()
         }
 

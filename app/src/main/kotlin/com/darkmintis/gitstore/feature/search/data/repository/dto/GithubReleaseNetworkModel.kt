@@ -10,3 +10,8 @@ data class GithubReleaseNetworkModel(
     @SerialName("assets") val assets: List<AssetNetworkModel>
 )
 
+
+/** True when any published (non-draft) release ships an APK. Prereleases count. */
+internal fun List<GithubReleaseNetworkModel>.hasPublishedApk(): Boolean = any { release ->
+    release.draft != true && release.assets.any { it.name.endsWith(".apk", ignoreCase = true) }
+}

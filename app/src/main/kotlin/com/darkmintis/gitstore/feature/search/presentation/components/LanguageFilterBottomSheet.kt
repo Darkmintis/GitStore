@@ -65,7 +65,6 @@ fun LanguageFilterBottomSheet(
                         selected = selectedLanguage == language,
                         onClick = {
                             onLanguageSelected(language)
-                            onDismissRequest()
                         },
                         label = {
                             Text(

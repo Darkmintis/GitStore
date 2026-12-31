@@ -3,6 +3,8 @@ package com.darkmintis.gitstore.feature.search.presentation
 import app.cash.turbine.test
 import com.darkmintis.gitstore.R
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
+import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.testing.FakeFavouritesRepository
 import com.darkmintis.gitstore.testing.FakeInstalledAppsRepository
@@ -11,7 +13,12 @@ import com.darkmintis.gitstore.testing.FakeStarredRepository
 import com.darkmintis.gitstore.testing.FakeStringProvider
 import com.darkmintis.gitstore.testing.MainDispatcherTest
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -87,6 +94,89 @@ class SearchViewModelTest : MainDispatcherTest() {
             }
             assertTrue(found)
             cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `typing searches the catalog only and then offers GitHub`() = runViewModelTest {
+        val searchRepository = FakeSearchRepository()
+        val viewModel = createViewModel(searchRepository)
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.onAction(SearchAction.OnSearchChange("teerm"))
+        advanceUntilIdle()
+
+        assertEquals(false, searchRepository.lastAskGitHub)
+        assertTrue(viewModel.state.value.offerGitHubSearch)
+        assertNull(viewModel.state.value.totalCount)
+
+        viewModel.onAction(SearchAction.OnSearchImeClick)
+        advanceUntilIdle()
+
+        assertEquals(true, searchRepository.lastAskGitHub)
+        assertFalse(viewModel.state.value.offerGitHubSearch)
+        assertEquals(0, viewModel.state.value.totalCount)
+
+        viewModel.onAction(SearchAction.OnSearchChange("teer"))
+        advanceUntilIdle()
+
+        assertEquals(false, searchRepository.lastAskGitHub)
+    }
+
+    @Test
+    fun `clearing the query removes the result count and the GitHub offer`() = runViewModelTest {
+        val viewModel = createViewModel()
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.onAction(SearchAction.OnSearchChange("teerm"))
+        advanceUntilIdle()
+        viewModel.onAction(SearchAction.OnSearchChange(""))
+        advanceUntilIdle()
+
+        assertFalse(viewModel.state.value.offerGitHubSearch)
+        assertNull(viewModel.state.value.totalCount)
+    }
+
+    @Test
+    fun `changing the scope searches again without asking GitHub`() = runViewModelTest {
+        val searchRepository = FakeSearchRepository()
+        val viewModel = createViewModel(searchRepository)
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        viewModel.onAction(SearchAction.OnSearchChange("termux"))
+        advanceUntilIdle()
+        assertEquals(SearchScope.All, searchRepository.lastScope)
+
+        viewModel.onAction(SearchAction.OnScopeSelected(SearchScope.Name))
+        advanceUntilIdle()
+
+        assertEquals(SearchScope.Name, searchRepository.lastScope)
+        assertEquals(false, searchRepository.lastAskGitHub)
+        assertEquals(2, searchRepository.searchCount)
+    }
+
+    @Test
+    fun `picking a filter closes its sheet, also when it was already selected`() = runViewModelTest {
+        val viewModel = createViewModel()
+        backgroundScope.launch { viewModel.state.collect {} }
+
+        fun pick(open: SearchAction, choice: SearchAction) {
+            viewModel.onAction(open)
+            viewModel.onAction(choice)
+            val state = viewModel.state.value
+            assertFalse(
+                state.isScopeSheetVisible || state.isSortSheetVisible || state.isLanguageSheetVisible,
+                "sheet still open after $choice",
+            )
+        }
+
+        repeat(2) {
+            pick(SearchAction.OnToggleScopeSheetVisibility, SearchAction.OnScopeSelected(SearchScope.Name))
+            pick(SearchAction.OnToggleSortSheetVisibility, SearchAction.OnSortBySelected(SortBy.MostStars))
+            pick(
+                SearchAction.OnToggleLanguageSheetVisibility,
+                SearchAction.OnLanguageSelected(ProgrammingLanguage.Kotlin),
+            )
         }
     }
 

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import com.darkmintis.gitstore.R
 import com.darkmintis.gitstore.core.presentation.theme.GithubStoreTheme
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
 
@@ -20,7 +21,7 @@ class FavouritesScreenTest {
             GithubStoreTheme {
                 FavouritesScreen(
                     state = FavouritesState(
-                        favouriteRepositories = emptyList(),
+                        favouriteRepositories = persistentListOf(),
                         isLoading = false
                     ),
                     onAction = {}

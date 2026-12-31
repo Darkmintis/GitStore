@@ -107,6 +107,13 @@
     <string name="search_failed">Falló la búsqueda</string>
     <string name="no_repositories_found">No se han encontrado repositorios</string>
     <string name="search_try_different_filters">Prueba con una palabra clave, un idioma o una opción de ordenación diferente.</string>
+    <string name="search_catalog_miss_title">No está en la lista de apps</string>
+    <string name="search_catalog_miss_message">Búscalo en todo GitHub.</string>
+    <string name="search_on_github">Buscar en GitHub</string>
+    <string name="search_in">Buscar en</string>
+    <string name="search_scope_all">Todos los campos</string>
+    <string name="search_scope_name">Solo el nombre</string>
+    <string name="search_scope_name_description">Nombre + descripción</string>
 
     <!-- Settings -->
     <string name="settings_title">Ajustes</string>
@@ -404,4 +411,7 @@
     <string name="error_check_updates">No se pudieron comprobar las actualizaciones. Inténtalo de nuevo.</string>
     <string name="error_logout_failed">No se pudo cerrar sesión. Inténtalo de nuevo.</string>
     <string name="details_warning_release">Repositorio cargado, pero no se pudo obtener la información de la release.</string>
+    <string name="app_update_available_message">Git Store %1$s está disponible. Actualiza ahora, más tarde o ignora esta versión.</string>
+    <string name="later">Más tarde</string>
+    <string name="ignore">Ignorar</string>
 </resources>

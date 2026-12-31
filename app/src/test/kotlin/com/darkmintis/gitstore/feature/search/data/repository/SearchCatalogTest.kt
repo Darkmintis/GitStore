@@ -1,6 +1,7 @@
 package com.darkmintis.gitstore.feature.search.data.repository
 
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.testing.FakeSearchRepository
 import kotlin.test.Test
@@ -14,6 +15,28 @@ class SearchCatalogTest {
     fun `exact repo name is found locally`() {
         val hits = searchCatalog(listOf(other, termux), "termux", ProgrammingLanguage.All, SortBy.BestMatch)
         assertEquals(listOf(1L), hits.map { it.id })
+    }
+
+    @Test
+    fun `scope limits which parts of a repo are matched`() {
+        val byName = FakeSearchRepository.sampleRepo(id = 1, name = "termux-app")
+        val byDescription = FakeSearchRepository.sampleRepo(id = 2, name = "remote-shell")
+            .copy(description = "Terminal built on Termux")
+        val byTopic = FakeSearchRepository.sampleRepo(id = 3, name = "linux-box")
+            .copy(topics = listOf("termux"))
+        val byOwner = FakeSearchRepository.sampleRepo(id = 4, name = "styling")
+            .copy(fullName = "termux/styling")
+        val catalog = listOf(byName, byDescription, byTopic, byOwner)
+
+        fun ids(scope: SearchScope, query: String = "termux") =
+            searchCatalog(catalog, query, ProgrammingLanguage.All, SortBy.BestMatch, scope)
+                .map { it.id }
+                .sorted()
+
+        assertEquals(listOf(1L), ids(SearchScope.Name))
+        assertEquals(listOf(1L, 2L), ids(SearchScope.NameAndDescription))
+        assertEquals(listOf(1L, 2L, 3L, 4L), ids(SearchScope.All))
+        assertEquals(listOf(4L), ids(SearchScope.Name, "termux/styling"))
     }
 
     @Test

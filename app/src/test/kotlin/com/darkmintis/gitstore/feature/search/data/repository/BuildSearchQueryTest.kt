@@ -1,6 +1,7 @@
 package com.darkmintis.gitstore.feature.search.data.repository
 
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -8,11 +9,23 @@ import kotlin.test.assertTrue
 class BuildSearchQueryTest {
 
     @Test
-    fun `quotes term and searches name plus description with forks allowed`() {
+    fun `quotes term and searches name, description and topics with forks allowed`() {
         val q = buildSearchQuery("termux", ProgrammingLanguage.All)
         assertEquals(
-            "\"termux\" in:name,description archived:false fork:true",
+            "\"termux\" in:name,description,topics archived:false fork:true",
             q,
+        )
+    }
+
+    @Test
+    fun `a narrower scope is passed to GitHub`() {
+        assertEquals(
+            "\"termux\" in:name archived:false fork:true",
+            buildSearchQuery("termux", ProgrammingLanguage.All, SearchScope.Name),
+        )
+        assertEquals(
+            "\"termux\" in:name,description archived:false fork:true",
+            buildSearchQuery("termux", ProgrammingLanguage.All, SearchScope.NameAndDescription),
         )
     }
 

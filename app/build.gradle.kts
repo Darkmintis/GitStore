@@ -61,6 +61,7 @@ android {
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = appVersionCode
         versionName = appVersionName
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "GITHUB_CLIENT_ID", "\"${githubClientId}\"")
         buildConfigField("String", "VERSION_NAME", "\"${appVersionName}\"")
@@ -180,8 +181,6 @@ dependencies {
     implementation(libs.sqlite.bundled)
     ksp(libs.androidx.room.compiler)
 
-    // Security
-    implementation(libs.androidx.security.crypto)
     implementation(libs.core.splashscreen)
 
     // Testing

@@ -54,6 +54,13 @@ internal fun isSnapshotFresh(
     return (now - updated) <= MAX_CACHE_AGE
 }
 
+/** A GitStore-data list with a copy on disk. An interface so tests can stand in for the CDN. */
+interface SnapshotSource {
+    suspend fun loadCached(): TrendingResult?
+    fun isFresh(cached: TrendingResult): Boolean
+    suspend fun refresh(): TrendingResult
+}
+
 /**
  * Serves the daily discovered trending list from jsDelivr and keeps a disk copy so the
  * Trending tab still renders when the device is offline.
@@ -65,7 +72,7 @@ class CachedTrendingDataSource(
     private val cacheFile: File,
     /** GitStore-data folder to read: trending, new, popular or catalog. */
     folder: String = "trending",
-) {
+) : SnapshotSource {
     private val json = Json {
         ignoreUnknownKeys = true
         isLenient = true
@@ -130,10 +137,10 @@ class CachedTrendingDataSource(
     }
 
     /** Disk-only read, no network: lets the UI paint the saved list immediately. */
-    suspend fun loadCached(): TrendingResult? = withContext(Dispatchers.IO) { readCache() }
+    override suspend fun loadCached(): TrendingResult? = withContext(Dispatchers.IO) { readCache() }
 
     /** True while the saved snapshot is recent enough that a refresh can wait. */
-    fun isFresh(cached: TrendingResult): Boolean {
+    override fun isFresh(cached: TrendingResult): Boolean {
         val updated = cached.lastUpdated
             ?.let { runCatching { Instant.parse(it) }.getOrNull() }
             ?: return false
@@ -143,7 +150,7 @@ class CachedTrendingDataSource(
     }
 
     /** Network refresh; persists the fresh snapshot on success. */
-    suspend fun refresh(): TrendingResult = withContext(Dispatchers.IO) {
+    override suspend fun refresh(): TrendingResult = withContext(Dispatchers.IO) {
         val fetched = fetchFromNetwork()
         if (fetched != null && fetched.repos.isNotEmpty()) {
             writeCache(fetched)

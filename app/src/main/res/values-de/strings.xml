@@ -110,6 +110,13 @@ Erlebnis frei
     <string name="search_failed">Suche fehlgeschlagen</string>
     <string name="no_repositories_found">Keine Repositories gefunden</string>
     <string name="search_try_different_filters">Versuchen Sie es mit einem anderen Schlüsselwort, einer anderen Sprache oder einer anderen Sortieroption.</string>
+    <string name="search_catalog_miss_title">Nicht in der App-Liste</string>
+    <string name="search_catalog_miss_message">Stattdessen auf ganz GitHub danach suchen.</string>
+    <string name="search_on_github">Auf GitHub suchen</string>
+    <string name="search_in">Suchen in</string>
+    <string name="search_scope_all">Alle Felder</string>
+    <string name="search_scope_name">Nur Name</string>
+    <string name="search_scope_name_description">Name + Beschreibung</string>
 
     <!-- Settings -->
     <string name="settings_title">Einstellungen</string>
@@ -360,7 +367,7 @@ Erlebnis frei
 
     <!-- Developer Profile - Count Formatting -->
     <string name="count_millions">%1$dm</string>
-    <string name="count_thousands">%1 $dk</string>
+    <string name="count_thousands">%1$dk</string>
 
     <!-- Shared empty / offline / downloads polish -->
     <string name="you_are_offline">Du bist Offline</string>
@@ -407,4 +414,7 @@ Erlebnis frei
     <string name="error_check_updates">Es konntenicht nach Updates gesucht werden. Bitte versuchen Sie es erneut.</string>
     <string name="error_logout_failed">Abmelden nicht möglich. Bitte versuchen Sie es erneut.</string>
     <string name="details_warning_release">Das Repository wurde geladen, aber die Release-Informationen konnten nicht abgerufen werden.</string>
+    <string name="app_update_available_message">Git Store %1$s ist verfügbar. Jetzt aktualisieren, später oder diese Version ignorieren.</string>
+    <string name="later">Später</string>
+    <string name="ignore">Ignorieren</string>
 </resources>

@@ -110,6 +110,13 @@
     <string name="search_failed">Ошибка поиска</string>
     <string name="no_repositories_found">Репозитории не найдены</string>
     <string name="search_try_different_filters">Попробуйте другой запрос, язык или сортировку.</string>
+    <string name="search_catalog_miss_title">Нет в списке приложений</string>
+    <string name="search_catalog_miss_message">Поищите по всему GitHub.</string>
+    <string name="search_on_github">Искать на GitHub</string>
+    <string name="search_in">Где искать</string>
+    <string name="search_scope_all">Во всех полях</string>
+    <string name="search_scope_name">Только название</string>
+    <string name="search_scope_name_description">Название и описание</string>
 
     <!-- Settings -->
     <string name="settings_title">Настройки</string>
@@ -407,4 +414,7 @@
     <string name="error_check_updates">Не удалось проверить обновления. Повторите попытку.</string>
     <string name="error_logout_failed">Не удалось выйти. Повторите попытку.</string>
     <string name="details_warning_release">Репозиторий загружен, но сведения о релизе получить не удалось.</string>
+    <string name="app_update_available_message">Доступен Git Store %1$s. Обновите сейчас, позже или пропустите эту версию.</string>
+    <string name="later">Позже</string>
+    <string name="ignore">Пропустить</string>
 </resources>

@@ -77,8 +77,10 @@ import com.darkmintis.gitstore.core.presentation.components.OfflineAwareErrorSta
 import com.darkmintis.gitstore.core.presentation.components.RepositoryCard
 import com.darkmintis.gitstore.core.presentation.theme.GithubStoreTheme
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.feature.search.presentation.components.LanguageFilterBottomSheet
+import com.darkmintis.gitstore.feature.search.presentation.components.SearchScopeBottomSheet
 import com.darkmintis.gitstore.feature.search.presentation.components.SortByBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -99,6 +101,18 @@ fun SearchRoot(
             },
             onDismissRequest = {
                 viewModel.onAction(SearchAction.OnToggleLanguageSheetVisibility)
+            }
+        )
+    }
+
+    if (state.isScopeSheetVisible) {
+        SearchScopeBottomSheet(
+            selectedScope = state.selectedScope,
+            onScopeSelected = { scope ->
+                viewModel.onAction(SearchAction.OnScopeSelected(scope))
+            },
+            onDismissRequest = {
+                viewModel.onAction(SearchAction.OnToggleScopeSheetVisibility)
             }
         )
     }
@@ -215,13 +229,29 @@ fun SearchScreen(
                     state = state,
                     focusRequester = focusRequester
                 )
-                // Language filter chip
+                // Filter chips
                 LazyRow(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(vertical = 8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    item {
+                        FilterChip(
+                            selected = state.selectedScope != SearchScope.All,
+                            onClick = { onAction(SearchAction.OnToggleScopeSheetVisibility) },
+                            label = { Text(stringResource(state.selectedScope.label())) },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Outlined.KeyboardArrowDown,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        )
+                    }
+
                     item {
                         FilterChip(
                             selected = state.selectedLanguage != ProgrammingLanguage.All,
@@ -311,7 +341,22 @@ fun SearchScreen(
                         EmptyState(
                             title = stringResource(R.string.search_idle_title),
                             message = stringResource(R.string.search_idle_message),
-                            icon = Icons.Default.Search
+                            icon = Icons.Default.Search,
+                            modifier = Modifier.imePadding()
+                        )
+                    }
+
+                    !state.isLoading &&
+                        state.errorMessage == null &&
+                        state.repositories.isEmpty() &&
+                        state.offerGitHubSearch -> {
+                        EmptyState(
+                            title = stringResource(R.string.search_catalog_miss_title),
+                            message = stringResource(R.string.search_catalog_miss_message),
+                            icon = Icons.Default.Search,
+                            modifier = Modifier.imePadding(),
+                            actionText = stringResource(R.string.search_on_github),
+                            onActionClick = { onAction(SearchAction.OnSearchImeClick) }
                         )
                     }
 
@@ -322,7 +367,8 @@ fun SearchScreen(
                         EmptyState(
                             title = stringResource(R.string.no_repositories_found),
                             message = stringResource(R.string.search_try_different_filters),
-                            icon = Icons.Default.Search
+                            icon = Icons.Default.Search,
+                            modifier = Modifier.imePadding()
                         )
                     }
                 }

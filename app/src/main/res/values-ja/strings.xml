@@ -110,6 +110,13 @@
     <string name="search_failed">検索に失敗しました</string>
     <string name="no_repositories_found">リポジトリが見つかりません</string>
     <string name="search_try_different_filters">別のキーワード、言語、または並べ替えを試してください。</string>
+    <string name="search_catalog_miss_title">アプリ一覧にありません</string>
+    <string name="search_catalog_miss_message">代わりに GitHub 全体から検索します。</string>
+    <string name="search_on_github">GitHub を検索</string>
+    <string name="search_in">検索対象</string>
+    <string name="search_scope_all">すべての項目</string>
+    <string name="search_scope_name">名前のみ</string>
+    <string name="search_scope_name_description">名前と説明</string>
 
     <!-- Settings -->
     <string name="settings_title">設定</string>
@@ -407,4 +414,7 @@
     <string name="error_check_updates">更新を確認できませんでした。再試行してください。</string>
     <string name="error_logout_failed">ログアウトできませんでした。再試行してください。</string>
     <string name="details_warning_release">リポジトリは読み込みましたが、リリース情報を取得できませんでした。</string>
+    <string name="app_update_available_message">Git Store %1$s を利用できます。今すぐ更新、後で更新、またはこのバージョンを無視できます。</string>
+    <string name="later">後で</string>
+    <string name="ignore">無視</string>
 </resources>

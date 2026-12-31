@@ -4,6 +4,7 @@ import com.darkmintis.gitstore.core.domain.model.GithubRepoSummary
 import com.darkmintis.gitstore.core.domain.model.GithubUser
 import com.darkmintis.gitstore.feature.home.domain.model.PaginatedRepos
 import com.darkmintis.gitstore.feature.search.domain.model.ProgrammingLanguage
+import com.darkmintis.gitstore.feature.search.domain.model.SearchScope
 import com.darkmintis.gitstore.feature.search.domain.model.SortBy
 import com.darkmintis.gitstore.feature.search.domain.repository.SearchRepository
 import kotlinx.coroutines.flow.Flow
@@ -14,6 +15,8 @@ class FakeSearchRepository : SearchRepository {
     var lastLanguage: ProgrammingLanguage? = null
     var lastPage: Int? = null
     var lastSortBy: SortBy? = null
+    var lastAskGitHub: Boolean? = null
+    var lastScope: SearchScope? = null
     var searchCount: Int = 0
     var results: PaginatedRepos = PaginatedRepos(
         repos = emptyList(),
@@ -28,11 +31,15 @@ class FakeSearchRepository : SearchRepository {
         language: ProgrammingLanguage,
         page: Int,
         sortBy: SortBy,
+        askGitHub: Boolean,
+        scope: SearchScope,
     ): Flow<PaginatedRepos> = flow {
         lastQuery = query
         lastLanguage = language
         lastPage = page
         lastSortBy = sortBy
+        lastAskGitHub = askGitHub
+        lastScope = scope
         searchCount += 1
         error?.let { throw it }
         emit(results)
