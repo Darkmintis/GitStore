@@ -2,10 +2,6 @@ package com.darkmintis.gitstore.core.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -16,41 +12,35 @@ data class GitStoreRelease(
 
 /** Shared GitStore self-update check (Settings + cold-start dialog). */
 object GitStoreSelfUpdate {
-    const val LATEST_RELEASE_API_URL =
-        "https://api.github.com/repos/Darkmintis/GitStore/releases/latest"
+    private const val RELEASES_URL = "https://github.com/Darkmintis/GitStore/releases"
 
+    /**
+     * Reads the newest version from where the "latest release" page redirects to. The REST API
+     * allows 60 anonymous requests an hour per network, and once those were used up the check
+     * failed silently and no update was offered.
+     */
     suspend fun fetchLatest(): GitStoreRelease? = withContext(Dispatchers.IO) {
         runCatching {
             val connection =
-                (URL(LATEST_RELEASE_API_URL).openConnection() as HttpURLConnection).apply {
-                    requestMethod = "GET"
+                (URL("$RELEASES_URL/latest").openConnection() as HttpURLConnection).apply {
+                    requestMethod = "HEAD"
+                    instanceFollowRedirects = false
                     connectTimeout = 10_000
                     readTimeout = 10_000
-                    setRequestProperty("Accept", "application/vnd.github+json")
                     setRequestProperty("User-Agent", "GitStore-Android")
                 }
-
-            if (connection.responseCode !in 200..299) return@runCatching null
-
-            val payload = connection.inputStream.bufferedReader().use { it.readText() }
-            val root = Json.parseToJsonElement(payload).jsonObject
-
-            val tagName = root["tag_name"]?.jsonPrimitive?.content.orEmpty()
-            if (tagName.isBlank()) return@runCatching null
-
-            val htmlUrl = root["html_url"]?.jsonPrimitive?.content.orEmpty()
-            val assetUrls = root["assets"]
-                ?.jsonArray
-                ?.mapNotNull { element ->
-                    element.jsonObject["browser_download_url"]?.jsonPrimitive?.content
-                }
-                .orEmpty()
-            val apkAssetUrl = assetUrls.firstOrNull { it.endsWith(".apk", ignoreCase = true) }
-            val downloadUrl = apkAssetUrl ?: htmlUrl
-            if (downloadUrl.isBlank()) return@runCatching null
-
-            GitStoreRelease(versionTag = tagName, downloadUrl = downloadUrl)
+            releaseFromRedirect(connection.getHeaderField("Location"))
         }.getOrNull()
+    }
+
+    /** `…/releases/tag/v1.5.0` gives that version and its APK, named as release.yml names it. */
+    internal fun releaseFromRedirect(location: String?): GitStoreRelease? {
+        val tag = location?.substringAfter("/releases/tag/", "").orEmpty()
+        if (tag.isBlank()) return null
+        return GitStoreRelease(
+            versionTag = tag,
+            downloadUrl = "$RELEASES_URL/download/$tag/GitStore-$tag.apk",
+        )
     }
 
     fun compareVersions(remote: String, local: String): Int {

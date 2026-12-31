@@ -58,6 +58,7 @@ jobs:
         KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       
+    # The app's update prompt builds this file name from the tag: keep them in step.
     - name: Rename APK
       run: |
         cd app/build/outputs/apk/release
